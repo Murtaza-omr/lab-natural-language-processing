@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="atom">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 88 — مختبر هندسة معالجة اللغة الطبيعية وذكاء اللغة | Natural Language Processing &amp; Language AI Engineering Lab — المطور مرتضى</title>
+<meta name="description" content="مختبر تفاعلي ثنائي اللغة لمعالجة اللغة الطبيعية: تقطيع وإحصاء نصي وقانون زيبف، TF-IDF، استرجاع BM25، نماذج n-gram وحيرة، بايز ساذج، تحليل مشاعر معجمي، مسافة تحرير، تلخيص TextRank، تضمينات PPMI مع PCA، وتحليل CSV صارم. كل شيء يُحسب فعلياً في المتصفح على نصوص قابلة للتحرير؛ العينات الافتراضية اصطناعية موسومة، ولا يوجد نموذج لغوي كبير هنا.">
+<style>
+:root{--bg:#050b18;--card:rgba(13,27,48,.88);--line:rgba(56,189,248,.62);--txt:#e8f4ff;--mut:#9db8d2;--em:#34d399;--sky:#38bdf8;--vio:#a78bfa;--red:#ef4444;--amber:#fbbf24;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:radial-gradient(1100px 600px at 85% -5%,rgba(167,139,250,.22),transparent 60%),radial-gradient(900px 550px at 5% 0%,rgba(52,211,153,.16),transparent 55%),var(--bg);color:var(--txt);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+#mzGlow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(56,189,248,.16),transparent 65%);transform:translate(-50%,-50%);left:50%;top:30%}
+#mzScroll{position:fixed;top:0;inset-inline-start:0;height:4px;width:0;z-index:80;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio))}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 16px 130px}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:90;background:#0b1e3a;color:var(--txt);border:2px solid var(--sky);border-radius:10px;padding:12px 18px;min-height:44px;display:inline-flex;align-items:center}
+.skip:focus{top:10px}
+nav{position:sticky;top:8px;z-index:50;display:flex;gap:8px;align-items:center;background:rgba(8,18,36,.92);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;padding:8px 12px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.brand{font-weight:900;white-space:nowrap;background:linear-gradient(90deg,#a7f3d0,var(--sky),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.navLinks{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.navLinks a{color:var(--mut);text-decoration:none;padding:10px 9px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;border-radius:10px;font-size:.86rem}
+.navLinks a:hover{color:var(--txt);background:rgba(56,189,248,.12)}
+button,.btn{min-height:44px;min-width:44px;border-radius:12px;border:1px solid var(--line);background:rgba(56,189,248,.14);color:var(--txt);padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;position:relative;overflow:hidden}
+button:hover{background:rgba(56,189,248,.26)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button:disabled{opacity:.55;cursor:wait}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.hero{position:relative;text-align:center;padding:34px 18px 30px;margin-top:18px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(160deg,rgba(16,42,74,.92),rgba(10,20,40,.88));box-shadow:0 0 60px rgba(56,189,248,.18),inset 0 0 80px rgba(167,139,250,.08);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(52,211,153,.14),transparent,rgba(167,139,250,.16),transparent);animation:spin 26s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero>*{position:relative}
+#heroCanvas{width:100%;max-width:860px;height:280px;display:block;margin:0 auto 10px;border:1px solid rgba(56,189,248,.35);border-radius:20px;background:rgba(5,11,24,.72);box-shadow:0 0 34px rgba(56,189,248,.22)}
+.eyebrow{letter-spacing:.14em;font-size:.8rem;color:var(--em);font-weight:800}
+h1{font-size:clamp(1.7rem,5vw,3rem);margin:.35em 0;line-height:1.25;background:linear-gradient(90deg,#a7f3d0,var(--sky) 55%,var(--vio),#a7f3d0);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+@keyframes flow{to{background-position:220% 0}}
+.hero p{color:var(--mut);max-width:880px;margin:8px auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.84rem;color:var(--mut);background:rgba(8,18,36,.6)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-top:22px;box-shadow:0 10px 34px rgba(0,0,0,.35),0 0 24px rgba(56,189,248,.07);position:relative}
+.card::before{content:"";position:absolute;top:0;inset-inline:24px;height:2px;background:linear-gradient(90deg,transparent,var(--em),var(--sky),var(--vio),transparent);background-size:220% 100%;animation:flow 6s linear infinite;border-radius:2px}
+.card h2{margin:0 0 6px;font-size:1.35rem}
+.card h2 .num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,rgba(52,211,153,.3),rgba(167,139,250,.3));border:1px solid var(--line);margin-inline-end:8px;font-size:1rem;vertical-align:middle}
+.sub{color:var(--mut);margin:4px 0 14px}
+.formula{direction:ltr;text-align:left;background:rgba(5,11,24,.75);border:1px dashed rgba(52,211,153,.45);border-radius:12px;padding:10px 14px;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;color:#a7f3d0;overflow-x:auto;white-space:nowrap;margin:12px 0}
+.limits{border-inline-start:4px solid var(--amber);background:rgba(251,191,36,.07);border-radius:10px;padding:10px 14px;color:#fde9b8;font-size:.92rem;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:block;font-size:.9rem;color:var(--mut);font-weight:600}
+input,textarea{width:100%;margin-top:5px;min-height:44px;border-radius:11px;border:1px solid var(--line);background:rgba(5,11,24,.8);color:var(--txt);padding:10px 12px;font:inherit}
+textarea{min-height:104px;font-size:16px}
+textarea.mono{font-family:ui-monospace,Consolas,monospace;font-size:16px}
+input[dir="ltr"]{text-align:left}
+[aria-invalid="true"]{border-color:var(--red)!important;box-shadow:0 0 0 2px rgba(239,68,68,.35)}
+.err{display:none;border:1px solid var(--red);background:rgba(239,68,68,.12);color:#fecaca;border-radius:12px;padding:10px 14px;margin:12px 0}
+.err.show{display:block}
+.out{margin-top:14px}
+.tblWrap{overflow-x:auto;border:1px solid rgba(56,189,248,.3);border-radius:12px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:420px}
+th,td{padding:8px 10px;border-bottom:1px solid rgba(56,189,248,.18);text-align:start;white-space:nowrap}
+th{color:var(--sky);background:rgba(56,189,248,.08)}
+td.num,th.num{text-align:end;font-variant-numeric:tabular-nums;direction:ltr}
+.heat{border-radius:6px;padding:2px 8px}
+canvas.chart{width:100%;height:220px;display:block;border:1px solid rgba(56,189,248,.3);border-radius:12px;background:rgba(5,11,24,.6);margin:10px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}
+.kpi{position:relative;border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(160deg,rgba(16,42,74,.85),rgba(8,18,36,.85));overflow:hidden;animation:kpiGlow 4s ease-in-out infinite}
+.kpi:nth-child(3n+2){animation-delay:1.3s}.kpi:nth-child(3n){animation-delay:2.6s}
+@keyframes kpiGlow{0%,100%{box-shadow:0 0 10px rgba(56,189,248,.08)}50%{box-shadow:0 0 26px rgba(52,211,153,.28)}}
+.kpi::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));background-size:220% 100%;animation:flow 5s linear infinite}
+.kpi.pulse{animation:kpiPulse .6s ease-out}
+@keyframes kpiPulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}100%{box-shadow:0 0 0 18px rgba(52,211,153,0)}}
+.kpi .k{font-size:.82rem;color:var(--mut);font-weight:700}
+.kpi .v{font-size:1.55rem;font-weight:900;margin:4px 0;background:linear-gradient(90deg,#a7f3d0,var(--sky),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:.8rem;color:var(--mut);overflow-wrap:anywhere}.kpi .v,.sub{overflow-wrap:anywhere}footer a{display:inline-flex;min-height:44px;align-items:center;padding:0 4px}
+.log{max-height:170px;overflow-y:auto;border:1px solid rgba(56,189,248,.3);border-radius:12px;padding:10px 14px;font-size:.88rem;color:var(--mut);background:rgba(5,11,24,.55)}
+.log div{padding:3px 0;border-bottom:1px dashed rgba(56,189,248,.15)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+footer{margin-top:26px;text-align:center;color:var(--mut)}
+footer a{color:var(--sky)}
+.synth{display:inline-block;border:1px solid var(--amber);color:var(--amber);border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:700;margin-inline-start:8px;vertical-align:middle}
+#sabounaBtn{position:fixed;bottom:20px;inset-inline-end:20px;z-index:70;width:72px;height:72px;border-radius:50%;border:3px solid rgba(255,255,255,.35);background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 45%,#991b1b 100%);box-shadow:0 12px 34px rgba(239,68,68,.45);cursor:pointer;padding:0;overflow:visible;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#sabounaBtn .eye{position:absolute;top:24px;width:15px;height:19px;border-radius:50%;background:#fff;overflow:hidden}
+#sabounaBtn .eye.l{inset-inline-start:17px}#sabounaBtn .eye.r{inset-inline-end:17px}
+#sabounaBtn .pupil{position:absolute;left:4px;top:6px;width:7px;height:7px;border-radius:50%;background:#111827}
+#sabounaPanel{position:fixed;bottom:104px;inset-inline-end:20px;z-index:71;width:min(390px,calc(100vw - 32px));max-height:min(620px,calc(100dvh - 130px));display:none;flex-direction:column;background:rgba(8,18,36,.97);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden}
+#sabounaPanel.open{display:flex;animation:pop .28s ease-out}
+@keyframes pop{from{opacity:.35;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+#sabounaPanel header{padding:14px 16px;background:linear-gradient(90deg,rgba(239,68,68,.25),rgba(56,189,248,.18));font-weight:900;display:flex;justify-content:space-between;align-items:center}
+#chatLog{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;min-height:180px}
+.msg{max-width:88%;padding:10px 13px;border-radius:15px;font-size:.92rem;white-space:pre-wrap;word-break:break-word}
+.msg.user{align-self:flex-end;background:rgba(56,189,248,.22);border:1px solid rgba(56,189,248,.4)}
+.msg.bot{align-self:flex-start;background:rgba(52,211,153,.13);border:1px solid rgba(52,211,153,.35)}
+.msg.think{opacity:.75;font-style:italic}
+.chatChips{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 10px}
+.chatChips button{min-height:44px;font-size:.8rem;padding:7px 11px;border-radius:999px}
+.chatRow{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(56,189,248,.3)}
+.chatRow input{margin-top:0;flex:1}
+@media(max-width:560px){.wrap{padding:10px 10px 120px}.card{padding:16px}#heroCanvas{height:230px}h1{font-size:1.65rem}.kpi .v{font-size:1.3rem}table{min-width:0}}
+@media(forced-colors:active){h1,.brand,.kpi .v{color:CanvasText;background:none;-webkit-text-fill-color:CanvasText}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#bgCanvas,#mzGlow{display:none}}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div id="mzGlow" aria-hidden="true"></div>
+<div id="mzScroll" aria-hidden="true"></div>
+<a class="skip" href="#dashboard" id="skipLink">تخطَّ إلى لوحة التحكم</a>
+<div class="wrap">
+<nav aria-label="LAB 88">
+  <span class="brand">LAB 88 · NLP</span>
+  <div class="navLinks" id="navLinks"></div>
+  <button id="langBtn" type="button" aria-label="Switch language / تبديل اللغة">English</button>
+</nav>
+<header class="hero">
+  <canvas id="heroCanvas" role="img" aria-label="Animated word network / شبكة كلمات متحركة"></canvas>
+  <div class="eyebrow">MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · Developer: MURTAZA</div>
+  <h1 id="heroTitle"></h1>
+  <p id="heroSub"></p>
+  <p id="heroHonest"></p>
+  <div class="chips" id="heroChips"></div>
+</header>
+<section class="card" id="dashboard" tabindex="-1" aria-labelledby="dashTitle">
+  <h2 id="dashTitle"></h2>
+  <p class="sub" id="dashSub"></p>
+  <div class="kpis" id="kpis"></div>
+  <p class="sub" id="kpiNote" style="margin-top:12px"></p>
+  <canvas class="chart" id="dashChart" role="img" aria-label="Dashboard chart / رسم لوحة التحكم"></canvas>
+  <h3 id="logTitle"></h3>
+  <div class="log" id="eventLog"></div>
+  <div class="row">
+    <button class="btn" id="exportJson" type="button"></button>
+    <button class="btn" id="exportCsv" type="button"></button>
+  </div>
+</section>
+<main id="modules"></main>
+<footer id="footer"></footer>
+<noscript><p style="text-align:center">هذا المختبر يحتاج JavaScript للحساب الفعلي في المتصفح. / This lab needs JavaScript to compute live in your browser.</p></noscript>
+</div>
+<button id="sabounaBtn" type="button" aria-label="صابونة AI / Sabouna AI" aria-expanded="false" aria-controls="sabounaPanel">
+  <span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span>
+</button>
+<section id="sabounaPanel" aria-label="صابونة AI / Sabouna AI">
+  <header><span id="chatTitle">صابونة AI</span><button id="chatClose" type="button" aria-label="Close / إغلاق">✕</button></header>
+  <div id="chatLog" aria-live="polite"></div>
+  <div class="chatChips" id="chatChips"></div>
+  <div class="chatRow">
+    <input id="chatInput" type="text" autocomplete="off" dir="auto" aria-label="اسأل صابونة AI / Ask Sabouna AI">
+    <button id="chatSend" type="button"></button>
+  </div>
+</section>
+<script>
+"use strict";
+/* LAB 88 pure NLP logic — no DOM. Every function computes from its inputs
+   and throws Error with a stable code on invalid input. */
+(function () {
+var MAX_TEXT = 20000, MAX_DOCS = 50, MAX_ROWS = 5000;
+function fail(code) { throw new Error(code); }
+function isNum(x) { return typeof x === "number" && isFinite(x); }
+function checkText(t, max) {
+  if (typeof t !== "string" || t.trim() === "") fail("EMPTY_TEXT");
+  if (t.length > (max || MAX_TEXT)) fail("TEXT_TOO_LONG");
+  return t;
+}
+function checkRange(x, lo, hi, code) {
+  if (!isNum(x) || x < lo || x > hi) fail(code || "OUT_OF_RANGE");
+  return x;
+}
+/* Unicode-aware tokenization: word tokens (letters/marks/numbers, internal
+   apostrophe kept) and single punctuation tokens. Case-folded. */
+var TOKEN_RE = /[\p{L}\p{M}\p{N}]+(?:['’][\p{L}\p{M}]+)?|[^\s\p{L}\p{M}\p{N}]/gu;
+var WORD_RE = /^[\p{L}\p{M}\p{N}]/u;
+function tokenize(text) {
+  checkText(text);
+  var toks = text.toLowerCase().match(TOKEN_RE) || [];
+  return toks;
+}
+function wordTokens(text) {
+  return tokenize(text).filter(function (t) { return WORD_RE.test(t); });
+}
+function freqMap(tokens) {
+  var m = Object.create(null);
+  tokens.forEach(function (t) { m[t] = (m[t] || 0) + 1; });
+  return m;
+}
+function splitSentences(text) {
+  checkText(text);
+  return text.split(/[.!?؟…\n]+/).map(function (s) { return s.trim(); })
+    .filter(function (s) { return wordTokensSafe(s).length > 0; });
+}
+function wordTokensSafe(s) {
+  if (!s || !s.trim()) return [];
+  return (s.toLowerCase().match(TOKEN_RE) || []).filter(function (t) { return WORD_RE.test(t); });
+}
+/* 1 — tokenization & text statistics + Zipf fit */
+function calcTextStats(text) {
+  var all = tokenize(text);
+  var words = all.filter(function (t) { return WORD_RE.test(t); });
+  if (words.length === 0) fail("NO_WORD_TOKENS");
+  var freq = freqMap(words);
+  var types = Object.keys(freq).length;
+  var hapax = 0, totalLen = 0;
+  Object.keys(freq).forEach(function (w) { if (freq[w] === 1) hapax++; });
+  words.forEach(function (w) { totalLen += Array.from(w).length; });
+  var ranked = Object.keys(freq).map(function (w) { return { word: w, count: freq[w] }; })
+    .sort(function (a, b) { return b.count - a.count || (a.word < b.word ? -1 : 1); });
+  var zipf = null;
+  if (types >= 2) {
+    var n = ranked.length, sx = 0, sy = 0, sxx = 0, sxy = 0, syy = 0;
+    ranked.forEach(function (r, i) {
+      var x = Math.log(i + 1), y = Math.log(r.count);
+      sx += x; sy += y; sxx += x * x; sxy += x * y; syy += y * y;
+    });
+    var den = n * sxx - sx * sx;
+    if (den > 0) {
+      var slope = (n * sxy - sx * sy) / den;
+      var intercept = (sy - slope * sx) / n;
+      var ssTot = syy - sy * sy / n, ssRes = 0;
+      ranked.forEach(function (r, i) {
+        var pred = intercept + slope * Math.log(i + 1);
+        ssRes += Math.pow(Math.log(r.count) - pred, 2);
+      });
+      zipf = { slope: slope, intercept: intercept,
+               r2: ssTot > 0 ? 1 - ssRes / ssTot : null };
+    }
+  }
+  return { tokens: all.length, wordTokens: words.length, types: types,
+    ttr: types / words.length, hapax: hapax,
+    hapaxRatio: hapax / types, meanTokenLength: totalLen / words.length,
+    sentences: splitSentences(text).length, ranked: ranked, zipf: zipf,
+    sampleTokens: all.slice(0, 60) };
+}
+function parseDocs(text, maxDocs) {
+  checkText(text);
+  var docs = text.split(/\n\s*\n|\n/).map(function (s) { return s.trim(); })
+    .filter(function (s) { return s.length > 0; });
+  if (docs.length < 2) fail("NEED_TWO_DOCS");
+  if (docs.length > (maxDocs || MAX_DOCS)) fail("TOO_MANY_DOCS");
+  return docs;
+}
+function cosineVec(a, b) {
+  var dot = 0, na = 0, nb = 0, k;
+  for (k in a) { na += a[k] * a[k]; if (b[k]) dot += a[k] * b[k]; }
+  for (k in b) nb += b[k] * b[k];
+  if (na === 0 || nb === 0) return 0;
+  return dot / (Math.sqrt(na) * Math.sqrt(nb));
+}
+/* 2 — TF-IDF: tf = count/docLength, idf = ln((1+N)/(1+df)) + 1 (smoothed) */
+function calcTfIdf(corpusText) {
+  var docs = parseDocs(corpusText);
+  var docWords = docs.map(wordTokens);
+  docWords.forEach(function (w) { if (w.length === 0) fail("DOC_NO_WORDS"); });
+  var N = docs.length, df = Object.create(null);
+  docWords.forEach(function (w) {
+    Object.keys(freqMap(w)).forEach(function (t) { df[t] = (df[t] || 0) + 1; });
+  });
+  var idf = Object.create(null);
+  Object.keys(df).forEach(function (t) { idf[t] = Math.log((1 + N) / (1 + df[t])) + 1; });
+  var vectors = docWords.map(function (w) {
+    var f = freqMap(w), v = Object.create(null);
+    Object.keys(f).forEach(function (t) { v[t] = (f[t] / w.length) * idf[t]; });
+    return v;
+  });
+  var topPerDoc = vectors.map(function (v) {
+    return Object.keys(v).map(function (t) { return { term: t, weight: v[t] }; })
+      .sort(function (a, b) { return b.weight - a.weight || (a.term < b.term ? -1 : 1); })
+      .slice(0, 5);
+  });
+  var topOverall = null;
+  topPerDoc.forEach(function (list, d) {
+    if (list.length && (!topOverall || list[0].weight > topOverall.weight))
+      topOverall = { term: list[0].term, weight: list[0].weight, doc: d };
+  });
+  var sim = vectors.map(function (a) {
+    return vectors.map(function (b) { return cosineVec(a, b); });
+  });
+  return { docs: docs, docLengths: docWords.map(function (w) { return w.length; }),
+    vocabSize: Object.keys(df).length, idf: idf, df: df,
+    topPerDoc: topPerDoc, topOverall: topOverall, similarity: sim };
+}
+/* 3 — BM25: idf = ln(1 + (N-df+0.5)/(df+0.5)); unique query terms */
+function calcBm25(corpusText, query, k1, b) {
+  checkRange(k1, 0, 5, "K1_RANGE"); checkRange(b, 0, 1, "B_RANGE");
+  var docs = parseDocs(corpusText);
+  var qTerms = Array.from(new Set(wordTokens(query)));
+  if (qTerms.length > 20) fail("QUERY_TOO_LONG");
+  if (qTerms.length === 0) fail("EMPTY_QUERY");
+  var docWords = docs.map(wordTokens);
+  docWords.forEach(function (w) { if (w.length === 0) fail("DOC_NO_WORDS"); });
+  var N = docs.length;
+  var avgdl = docWords.reduce(function (s, w) { return s + w.length; }, 0) / N;
+  var df = Object.create(null);
+  docWords.forEach(function (w) {
+    Object.keys(freqMap(w)).forEach(function (t) { df[t] = (df[t] || 0) + 1; });
+  });
+  var idf = Object.create(null);
+  qTerms.forEach(function (t) {
+    var d = df[t] || 0;
+    idf[t] = Math.log(1 + (N - d + 0.5) / (d + 0.5));
+  });
+  var results = docWords.map(function (w, i) {
+    var f = freqMap(w), dl = w.length, score = 0, contrib = [];
+    qTerms.forEach(function (t) {
+      var tf = f[t] || 0;
+      var denom = tf + k1 * (1 - b + b * dl / avgdl);
+      var c = tf === 0 ? 0 : idf[t] * (tf * (k1 + 1)) / denom;
+      contrib.push({ term: t, tf: tf, idf: idf[t], contribution: c });
+      score += c;
+    });
+    return { doc: i, text: docs[i], length: dl, score: score, contributions: contrib };
+  }).sort(function (a, z) { return z.score - a.score || a.doc - z.doc; });
+  return { results: results, avgdl: avgdl, queryTerms: qTerms, topScore: results[0].score };
+}
+/* 4 — n-gram LM, add-k smoothing, BOS context, OOV via smoothing mass */
+function calcNgram(trainText, testText, k, contextText) {
+  checkRange(k, 0.0001, 10, "K_RANGE");
+  var train = wordTokens(trainText);
+  if (train.length < 2) fail("TRAIN_TOO_SHORT");
+  var test = wordTokens(testText);
+  if (test.length === 0) fail("EMPTY_TEST");
+  var vocab = Object.create(null);
+  train.forEach(function (w) { vocab[w] = true; });
+  var V = Object.keys(vocab).length;
+  var uni = freqMap(train), bi = Object.create(null), ctx = Object.create(null);
+  var prev = "<s>";
+  train.forEach(function (w) {
+    var key = prev + "" + w;
+    bi[key] = (bi[key] || 0) + 1;
+    ctx[prev] = (ctx[prev] || 0) + 1;
+    prev = w;
+  });
+  var Vp = V + 1; /* explicit <unk> type: OOV mass is inside the distribution */
+  function pBigram(w, p) {
+    var ww = vocab[w] ? w : "<unk>", pp = (p === "<s>" || vocab[p]) ? p : "<unk>";
+    return ((bi[pp + "" + ww] || 0) + k) / ((ctx[pp] || 0) + k * Vp);
+  }
+  function pUnigram(w) { return ((vocab[w] ? uni[w] : 0) + k) / (train.length + k * Vp); }
+  var logBi = 0, logUni = 0, oov = 0;
+  prev = "<s>";
+  test.forEach(function (w) {
+    if (!vocab[w]) oov++;
+    logBi += Math.log(pBigram(w, prev));
+    logUni += Math.log(pUnigram(w));
+    prev = w;
+  });
+  if (contextText && contextText.length > MAX_TEXT) fail("TEXT_TOO_LONG");
+  var ctxWords = wordTokensSafe(contextText || "");
+  var lastRaw = ctxWords.length ? ctxWords[ctxWords.length - 1] : "<s>";
+  var last = (lastRaw === "<s>" || vocab[lastRaw]) ? lastRaw : "<unk>";
+  var next = Object.keys(vocab).concat(["<unk>"]).map(function (w) {
+    return { word: w, prob: pBigram(w, last) };
+  }).sort(function (a, z) { return z.prob - a.prob || (a.word < z.word ? -1 : 1); }).slice(0, 8);
+  return { vocabSize: V, trainTokens: train.length, testTokens: test.length,
+    oov: oov, oovRate: oov / test.length,
+    bigramPerplexity: Math.exp(-logBi / test.length),
+    unigramPerplexity: Math.exp(-logUni / test.length),
+    contextWord: last, nextWords: next };
+}
+/* 5 — multinomial Naive Bayes, Laplace alpha, leave-one-out accuracy */
+function parseLabelled(text) {
+  checkText(text);
+  var lines = text.split(/\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+  if (lines.length < 4) fail("NEED_FOUR_LINES");
+  if (lines.length > 500) fail("TOO_MANY_LINES");
+  return lines.map(function (line, i) {
+    var cut = line.indexOf("|");
+    if (cut < 1) fail("BAD_LABEL_LINE_" + (i + 1));
+    var label = line.slice(0, cut).trim().toLowerCase();
+    var body = line.slice(cut + 1).trim();
+    if (!label || label.length > 40 || !body) fail("BAD_LABEL_LINE_" + (i + 1));
+    var words = wordTokensSafe(body);
+    if (words.length === 0) fail("BAD_LABEL_LINE_" + (i + 1));
+    return { label: label, text: body, words: words };
+  });
+}
+function nbTrain(rows, alpha) {
+  var labels = Array.from(new Set(rows.map(function (r) { return r.label; }))).sort();
+  var vocab = Object.create(null);
+  rows.forEach(function (r) { r.words.forEach(function (w) { vocab[w] = true; }); });
+  var V = Object.keys(vocab).length;
+  var model = { labels: labels, V: V, alpha: alpha, classes: Object.create(null) };
+  labels.forEach(function (lab) {
+    var docs = rows.filter(function (r) { return r.label === lab; });
+    var counts = Object.create(null), total = 0;
+    docs.forEach(function (r) { r.words.forEach(function (w) {
+      counts[w] = (counts[w] || 0) + 1; total++;
+    }); });
+    model.classes[lab] = { docCount: docs.length, counts: counts, total: total };
+  });
+  model.totalDocs = rows.length;
+  return model;
+}
+function nbPredict(model, words) {
+  var logPost = Object.create(null);
+  model.labels.forEach(function (lab) {
+    var c = model.classes[lab];
+    var lp = Math.log(c.docCount / model.totalDocs);
+    var denom = c.total + model.alpha * model.V;
+    words.forEach(function (w) { lp += Math.log(((c.counts[w] || 0) + model.alpha) / denom); });
+    logPost[lab] = lp;
+  });
+  var max = Math.max.apply(null, model.labels.map(function (l) { return logPost[l]; }));
+  var sum = 0, post = Object.create(null);
+  model.labels.forEach(function (l) { post[l] = Math.exp(logPost[l] - max); sum += post[l]; });
+  model.labels.forEach(function (l) { post[l] /= sum; });
+  var best = model.labels.slice().sort(function (a, z) {
+    return post[z] - post[a] || (a < z ? -1 : 1);
+  })[0];
+  return { predicted: best, posterior: post, logPosterior: logPost };
+}
+function calcNaiveBayes(trainText, testText, alpha) {
+  checkRange(alpha, 0.0001, 100, "ALPHA_RANGE");
+  var rows = parseLabelled(trainText);
+  var labels = Array.from(new Set(rows.map(function (r) { return r.label; }))).sort();
+  if (labels.length < 2) fail("NEED_TWO_CLASSES");
+  if (labels.length > 20) fail("TOO_MANY_CLASSES");
+  var testWords = wordTokens(testText);
+  if (testWords.length === 0) fail("EMPTY_TEST");
+  var model = nbTrain(rows, alpha);
+  var pred = nbPredict(model, testWords);
+  /* leave-one-out: retrain without each row, predict it */
+  var confusion = Object.create(null), correct = 0;
+  labels.forEach(function (a) { confusion[a] = Object.create(null);
+    labels.forEach(function (p) { confusion[a][p] = 0; }); });
+  rows.forEach(function (row, i) {
+    var rest = rows.filter(function (_, j) { return j !== i; });
+    var m = nbTrain(rest, alpha);
+    var p = nbPredict(m, row.words).predicted;
+    confusion[row.label][p]++;
+    if (p === row.label) correct++;
+  });
+  return { labels: labels, vocabSize: model.V, trainDocs: rows.length,
+    predicted: pred.predicted, posterior: pred.posterior,
+    looAccuracy: correct / rows.length, looCorrect: correct, confusion: confusion };
+}
+/* 6 — lexicon sentiment with negation window + intensifiers (declared) */
+function normAr(w) {
+  return String(w).replace(/[\u064b-\u0652\u0670\u0640]/g, "")
+    .replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
+}
+function sentForms(w) {
+  var base = normAr(w), forms = [base], prefixes = ["وال","فال","بال","كال","لل","ال","و","ف","ب","ل"];
+  prefixes.forEach(function (pre) {
+    if (base.indexOf(pre) === 0 && base.length > pre.length + 2) forms.push(base.slice(pre.length));
+  });
+  forms.slice().forEach(function (f) { if (/ا$/.test(f) && f.length > 3) forms.push(f.slice(0, -1)); });
+  return forms;
+}
+var NEGATIONS = Object.create(null);
+["not","no","never","don't","doesn't","isn't","can't","won't","لا","ليس","ليست","مش","مو","ما","لم","لن","غير","لست","ليسوا","لسنا","أبدا","أبداً","ابدا"].forEach(function(w){NEGATIONS[normAr(w)]=1;});
+var INTENSIFIERS = Object.create(null);
+Object.entries({"very":1.5,"really":1.5,"extremely":2,"so":1.3,"كلش":1.5,"حيل":1.5,"هواية":1.4}).forEach(function(e){INTENSIFIERS[normAr(e[0])]=e[1];});
+var POST_INTENSIFIERS = Object.create(null);
+Object.entries({"جدا":1.5,"جداً":1.5,"كثيرا":1.4,"كثيراً":1.4,"أوي":1.5,"كلش":1.5}).forEach(function(e){POST_INTENSIFIERS[normAr(e[0])]=e[1];});
+function parseLexicon(text) {
+  checkText(text);
+  var lex = Object.create(null), lines = text.split(/\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+  if (lines.length === 0) fail("EMPTY_LEXICON");
+  if (lines.length > 500) fail("LEXICON_TOO_BIG");
+  lines.forEach(function (line, i) {
+    var cut = line.lastIndexOf("=");
+    if (cut < 1) fail("BAD_LEXICON_LINE_" + (i + 1));
+    var wordRaw = line.slice(0, cut).trim().toLowerCase();
+    var scoreRaw = line.slice(cut + 1).trim();
+    if (!wordRaw || /\s|=/.test(wordRaw) || !/^-?(0|[1-9]\d*)(\.\d+)?$/.test(scoreRaw))
+      fail("BAD_LEXICON_LINE_" + (i + 1));
+    var score = Number(scoreRaw);
+    if (!isNum(score) || score < -5 || score > 5) fail("BAD_LEXICON_LINE_" + (i + 1));
+    var word = normAr(wordRaw);
+    if (Object.prototype.hasOwnProperty.call(lex, word)) fail("DUP_LEXICON_LINE_" + (i + 1));
+    lex[word] = score;
+  });
+  return lex;
+}
+function calcSentiment(reviewsText, lexiconText) {
+  var lex = parseLexicon(lexiconText);
+  checkText(reviewsText);
+  var lines = reviewsText.split(/\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+  if (lines.length === 0) fail("EMPTY_TEXT");
+  if (lines.length > 200) fail("TOO_MANY_LINES");
+  var perLine = lines.map(function (line) {
+    var words = wordTokensSafe(line), score = 0, hits = [];
+    words.forEach(function (w, i) {
+      var matched = sentForms(w).filter(function (f) {
+        return Object.prototype.hasOwnProperty.call(lex, f); })[0];
+      if (!matched) return;
+      var s = lex[matched], negated = false, factor = 1;
+      for (var j = Math.max(0, i - 3); j < i; j++)
+        if (sentForms(words[j]).some(function(f){return NEGATIONS[f];})) negated = true;
+      if (i + 1 < words.length && normAr(words[i + 1]) === normAr("أبدا")) negated = true;
+      if (i > 0 && INTENSIFIERS[normAr(words[i - 1])]) factor = INTENSIFIERS[normAr(words[i - 1])];
+      if (i + 1 < words.length && POST_INTENSIFIERS[normAr(words[i + 1])])
+        factor = Math.max(factor, POST_INTENSIFIERS[normAr(words[i + 1])]);
+      var applied = s * factor * (negated ? -1 : 1);
+      score += applied;
+      hits.push({ word: w, base: s, factor: factor, negated: negated, applied: applied });
+    });
+    return { text: line, score: score, hits: hits,
+      label: score > 0 ? "positive" : score < 0 ? "negative" : "neutral" };
+  });
+  var total = perLine.reduce(function (s, r) { return s + r.score; }, 0);
+  return { perLine: perLine, totalScore: total, meanScore: total / perLine.length,
+    lexiconSize: Object.keys(lex).length,
+    positive: perLine.filter(function (r) { return r.label === "positive"; }).length,
+    negative: perLine.filter(function (r) { return r.label === "negative"; }).length,
+    neutral: perLine.filter(function (r) { return r.label === "neutral"; }).length };
+}
+/* 7 — Levenshtein DP + backtrace + correction ranking */
+function calcEditDistance(wordA, wordB, vocabText) {
+  if (String(wordA || "").length > 200 || String(wordB || "").length > 200) fail("WORD_TOO_LONG");
+  var a = String(wordA || "").trim().toLowerCase(), b = String(wordB || "").trim().toLowerCase();
+  if (!a || !b) fail("EMPTY_WORD");
+  if (Array.from(a).length > 30 || Array.from(b).length > 30) fail("WORD_TOO_LONG");
+  var A = Array.from(a), B = Array.from(b), n = A.length, m = B.length;
+  var dp = [], i, j;
+  for (i = 0; i <= n; i++) { dp.push(new Array(m + 1).fill(0)); dp[i][0] = i; }
+  for (j = 0; j <= m; j++) dp[0][j] = j;
+  for (i = 1; i <= n; i++) for (j = 1; j <= m; j++) {
+    var cost = A[i - 1] === B[j - 1] ? 0 : 1;
+    dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+  }
+  var ops = []; i = n; j = m;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && A[i - 1] === B[j - 1] && dp[i][j] === dp[i - 1][j - 1]) {
+      ops.push({ op: "keep", a: A[i - 1], b: B[j - 1] }); i--; j--;
+    } else if (i > 0 && j > 0 && dp[i][j] === dp[i - 1][j - 1] + 1) {
+      ops.push({ op: "substitute", a: A[i - 1], b: B[j - 1] }); i--; j--;
+    } else if (i > 0 && dp[i][j] === dp[i - 1][j] + 1) {
+      ops.push({ op: "delete", a: A[i - 1], b: "" }); i--;
+    } else { ops.push({ op: "insert", a: "", b: B[j - 1] }); j--; }
+  }
+  ops.reverse();
+  function dist(x, y) {
+    var X = Array.from(x), Y = Array.from(y), prevRow = [], cur = [], ii, jj;
+    for (jj = 0; jj <= Y.length; jj++) prevRow.push(jj);
+    for (ii = 1; ii <= X.length; ii++) {
+      cur = [ii];
+      for (jj = 1; jj <= Y.length; jj++)
+        cur.push(Math.min(prevRow[jj] + 1, cur[jj - 1] + 1,
+          prevRow[jj - 1] + (X[ii - 1] === Y[jj - 1] ? 0 : 1)));
+      prevRow = cur;
+    }
+    return prevRow[Y.length];
+  }
+  var candidates = [];
+  if (vocabText && vocabText.trim()) {
+    checkText(vocabText);
+    var lines = vocabText.split(/[\n,]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (lines.length > 1000) fail("VOCAB_TOO_BIG");
+    candidates = lines.map(function (line, idx) {
+      var parts = line.split(":"), w = parts[0].trim().toLowerCase();
+      var freqRaw = parts.length > 1 ? parts[1].trim() : "0";
+      if (!/^(0|[1-9]\d*)(\.\d+)?$/.test(freqRaw)) fail("BAD_VOCAB_LINE_" + (idx + 1));
+      var freq = Number(freqRaw);
+      if (!w || /\s/.test(w) || !isNum(freq) || freq < 0 || freq > 1e12)
+        fail("BAD_VOCAB_LINE_" + (idx + 1));
+      return { word: w, freq: freq, distance: dist(a, w) };
+    }).sort(function (x, z) {
+      return x.distance - z.distance || z.freq - x.freq || (x.word < z.word ? -1 : 1);
+    }).slice(0, 8);
+  }
+  return { a: a, b: b, distance: dp[n][m], dp: dp, ops: ops, candidates: candidates };
+}
+/* 8 — TextRank extractive summarization (PageRank, d=0.85, tol 1e-6) */
+function calcTextRank(text, topN) {
+  checkRange(topN, 1, 20, "TOPN_RANGE");
+  if (Math.floor(topN) !== topN) fail("TOPN_RANGE");
+  var sentences = splitSentences(text);
+  if (sentences.length < 2) fail("NEED_TWO_SENTENCES");
+  if (sentences.length > 100) fail("TOO_MANY_SENTENCES");
+  var vecs = sentences.map(function (s) { return freqMap(wordTokensSafe(s)); });
+  var N = sentences.length, sim = [], outSum = new Array(N).fill(0), i, j;
+  for (i = 0; i < N; i++) { sim.push(new Array(N).fill(0));
+    for (j = 0; j < N; j++) if (i !== j) {
+      sim[i][j] = cosineVec(vecs[i], vecs[j]); outSum[i] += sim[i][j];
+    } }
+  var d = 0.85, rank = new Array(N).fill(1 / N), iterations = 0, converged = false;
+  for (var it = 0; it < 200; it++) {
+    iterations++;
+    var dangling = 0;
+    for (i = 0; i < N; i++) if (outSum[i] === 0) dangling += rank[i];
+    var next = new Array(N), delta = 0;
+    for (i = 0; i < N; i++) {
+      var s = 0;
+      for (j = 0; j < N; j++) if (j !== i && outSum[j] > 0) s += sim[j][i] / outSum[j] * rank[j];
+      next[i] = (1 - d) / N + d * (s + dangling / N);
+      delta = Math.max(delta, Math.abs(next[i] - rank[i]));
+    }
+    rank = next;
+    if (delta < 1e-6) { converged = true; break; }
+  }
+  var order = rank.map(function (r, idx) { return { index: idx, score: r, text: sentences[idx] }; })
+    .sort(function (x, z) { return z.score - x.score || x.index - z.index; });
+  var chosen = order.slice(0, Math.min(topN, N)).slice()
+    .sort(function (x, z) { return x.index - z.index; });
+  return { sentences: sentences, scores: rank, ranked: order, summary: chosen,
+    iterations: iterations, converged: converged, damping: d,
+    topScore: order[0].score, similarity: sim };
+}
+/* 9 — PPMI embeddings from co-occurrence + PCA projection (power iteration) */
+function calcPpmi(corpusText, windowSize, queryWord) {
+  checkRange(windowSize, 1, 10, "WINDOW_RANGE");
+  if (Math.floor(windowSize) !== windowSize) fail("WINDOW_RANGE");
+  checkText(corpusText);
+  var lines = corpusText.split(/\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+  if (lines.length === 0) fail("EMPTY_TEXT");
+  var lineWords = lines.map(wordTokensSafe).filter(function (w) { return w.length > 0; });
+  var all = [].concat.apply([], lineWords);
+  if (all.length < 4) fail("CORPUS_TOO_SMALL");
+  var freq = freqMap(all);
+  var vocab = Object.keys(freq).sort(function (a, z) {
+    return freq[z] - freq[a] || (a < z ? -1 : 1);
+  }).slice(0, 60);
+  var inVocab = Object.create(null);
+  vocab.forEach(function (w) { inVocab[w] = true; });
+  if (String(queryWord || "").length > 200) fail("QUERY_NOT_IN_VOCAB");
+  var query = String(queryWord || "").trim().toLowerCase();
+  if (!query) fail("EMPTY_QUERY");
+  if (!inVocab[query]) fail("QUERY_NOT_IN_VOCAB");
+  var V = vocab.length, idx = Object.create(null);
+  vocab.forEach(function (w, i) { idx[w] = i; });
+  var co = [], i, j;
+  for (i = 0; i < V; i++) co.push(new Array(V).fill(0));
+  var totalPairs = 0;
+  lineWords.forEach(function (words) {
+    words.forEach(function (w, p) {
+      if (!inVocab[w]) return;
+      for (var q = Math.max(0, p - windowSize); q <= Math.min(words.length - 1, p + windowSize); q++) {
+        if (q === p || !inVocab[words[q]]) continue;
+        co[idx[w]][idx[words[q]]]++; totalPairs++;
+      }
+    });
+  });
+  if (totalPairs === 0) fail("NO_PAIRS");
+  var rowSum = co.map(function (r) { return r.reduce(function (s, x) { return s + x; }, 0); });
+  var ppmi = co.map(function (row, a) {
+    return row.map(function (c, bIdx) {
+      if (c === 0 || rowSum[a] === 0 || rowSum[bIdx] === 0) return 0;
+      var pmi = Math.log2((c / totalPairs) / ((rowSum[a] / totalPairs) * (rowSum[bIdx] / totalPairs)));
+      return Math.max(0, pmi);
+    });
+  });
+  function rowVec(w) {
+    var v = Object.create(null);
+    ppmi[idx[w]].forEach(function (x, c) { if (x > 0) v[vocab[c]] = x; });
+    return v;
+  }
+  var qv = rowVec(query);
+  var neighbours = vocab.filter(function (w) { return w !== query; })
+    .map(function (w) { return { word: w, cosine: cosineVec(qv, rowVec(w)) }; })
+    .sort(function (a, z) { return z.cosine - a.cosine || (a.word < z.word ? -1 : 1) })
+    .slice(0, 8);
+  /* PCA via Jacobi eigendecomposition of symmetric X^T X (exact, no
+     power-iteration convergence gap when eigenvalues are close) */
+  var means = new Array(V).fill(0);
+  ppmi.forEach(function (row) { row.forEach(function (x, c) { means[c] += x / V; }); });
+  var X = ppmi.map(function (row) { return row.map(function (x, c) { return x - means[c]; }); });
+  var A = [], eigVec = [], a1, b1;
+  for (a1 = 0; a1 < V; a1++) { A.push(new Array(V).fill(0)); eigVec.push(new Array(V).fill(0)); eigVec[a1][a1] = 1; }
+  X.forEach(function (row) { row.forEach(function (x, c) { row.forEach(function (y, d) { A[c][d] += x * y; }); }); });
+  for (var sweep = 0; sweep < 100; sweep++) {
+    var off = 0;
+    for (a1 = 0; a1 < V; a1++) for (b1 = a1 + 1; b1 < V; b1++) off += A[a1][b1] * A[a1][b1];
+    if (off < 1e-24) break;
+    for (var p = 0; p < V - 1; p++) for (var q = p + 1; q < V; q++) {
+      if (Math.abs(A[p][q]) < 1e-15) continue;
+      var theta = 0.5 * Math.atan2(2 * A[p][q], A[q][q] - A[p][p]);
+      var cth = Math.cos(theta), sth = Math.sin(theta);
+      for (var kk = 0; kk < V; kk++) {
+        var akp = A[kk][p], akq = A[kk][q];
+        A[kk][p] = cth * akp - sth * akq; A[kk][q] = sth * akp + cth * akq;
+      }
+      for (kk = 0; kk < V; kk++) {
+        var apk = A[p][kk], aqk = A[q][kk];
+        A[p][kk] = cth * apk - sth * aqk; A[q][kk] = sth * apk + cth * aqk;
+      }
+      for (kk = 0; kk < V; kk++) {
+        var vkp = eigVec[kk][p], vkq = eigVec[kk][q];
+        eigVec[kk][p] = cth * vkp - sth * vkq; eigVec[kk][q] = sth * vkp + cth * vkq;
+      }
+    }
+  }
+  var eig = [];
+  for (a1 = 0; a1 < V; a1++) eig.push({ value: Math.max(0, A[a1][a1]), index: a1 });
+  eig.sort(function (x, y) { return y.value - x.value || x.index - y.index; });
+  var totalVar = eig.reduce(function (sum, e) { return sum + e.value; }, 0);
+  function component(rank) {
+    if (rank >= V) return { vector: new Array(V).fill(0), scores: X.map(function(){return 0;}), value: 0, explained: 0 };
+    var col = eig[rank].index;
+    var v = eigVec.map(function (row) { return row[col]; });
+    var scores = X.map(function (row) { return row.reduce(function (sum, x, c) { return sum + x * v[c]; }, 0); });
+    var maxAbs = 0, sign = 1;
+    scores.forEach(function (sc) { if (Math.abs(sc) > maxAbs) { maxAbs = Math.abs(sc); sign = sc < 0 ? -1 : 1; } });
+    if (sign < 0) { v = v.map(function(x){return -x;}); scores = scores.map(function(x){return -x;}); }
+    return { vector: v, scores: scores, value: eig[rank].value,
+      explained: totalVar > 0 ? eig[rank].value / totalVar : 0 };
+  }
+  var pc1 = component(0), pc2 = component(1);
+  var points = vocab.map(function (w, t) {
+    return { word: w, x: pc1.scores[t], y: pc2.scores[t], freq: freq[w] };
+  });
+  return { vocab: vocab, vocabSize: V, totalTokens: all.length, totalPairs: totalPairs,
+    query: query, neighbours: neighbours, points: points,
+    nearestCosine: neighbours.length ? neighbours[0].cosine : null,
+    nearestWord: neighbours.length ? neighbours[0].word : "",
+    pc1Explained: pc1.explained, pc2Explained: pc2.explained,
+    eigenvalues: eig.slice(0, 2).map(function(e){return e.value;}) };
+}
+/* 10 — strict CSV: header exactly label,tokens,score; quoted fields;
+   malformed rows rejected with line numbers; no silent normalization */
+function parseCsvStrict(text) {
+  if (typeof text !== "string" || text.trim() === "") fail("CSV_EMPTY");
+  if (text.length > 500000) fail("CSV_TOO_BIG");
+  var rows = [], row = [], field = "", inQuotes = false, afterQuote = false, line = 1, rowLine = 1;
+  var i = 0, n = text.length, fieldStart = true;
+  function endField() { row.push(field); field = ""; fieldStart = true; afterQuote = false; }
+  function endRow() { endField(); rows.push({ line: rowLine, fields: row }); row = []; }
+  while (i < n) {
+    var ch = text[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { field += '"'; i += 2; continue; }
+        inQuotes = false; afterQuote = true; i++; continue;
+      }
+      if (ch === "\n") line++;
+      field += ch; i++; continue;
+    }
+    if (afterQuote && ch !== "," && ch !== "\n" && !(ch === "\r" && text[i + 1] === "\n"))
+      fail("CSV_QUOTE_LINE_" + line);
+    if (ch === '"') {
+      if (!fieldStart) fail("CSV_QUOTE_LINE_" + line);
+      inQuotes = true; fieldStart = false; i++; continue;
+    }
+    if (ch === ",") { endField(); i++; continue; }
+    if (ch === "\r") { if (text[i + 1] !== "\n") fail("CSV_CR_LINE_" + line); i++; continue; }
+    if (ch === "\n") { endRow(); line++; rowLine = line; i++; continue; }
+    field += ch; fieldStart = false; i++;
+  }
+  if (inQuotes) fail("CSV_UNCLOSED_QUOTE_LINE_" + rowLine);
+  if (field.length > 0 || row.length > 0) endRow();
+  if (rows.length === 0) fail("CSV_EMPTY");
+  var header = rows[0].fields;
+  if (header.length !== 3 || header[0] !== "label" || header[1] !== "tokens" || header[2] !== "score")
+    fail("CSV_BAD_HEADER_LINE_1");
+  var data = rows.slice(1);
+  if (data.length === 0) fail("CSV_NO_DATA");
+  if (data.length > MAX_ROWS) fail("CSV_TOO_MANY_ROWS");
+  var parsed = data.map(function (r) {
+    if (r.fields.length !== 3) fail("CSV_FIELDS_LINE_" + r.line);
+    var label = r.fields[0], tokRaw = r.fields[1], scoreRaw = r.fields[2];
+    if (label.trim() === "" || label.length > 100 || /[\u0000-\u001f]/.test(label))
+      fail("CSV_LABEL_LINE_" + r.line);
+    if (!/^(0|[1-9]\d*)$/.test(tokRaw)) fail("CSV_TOKENS_LINE_" + r.line);
+    var tokens = Number(tokRaw);
+    if (!isNum(tokens) || tokens > 1e9) fail("CSV_TOKENS_LINE_" + r.line);
+    if (!/^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?$/.test(scoreRaw)) fail("CSV_SCORE_LINE_" + r.line);
+    var score = Number(scoreRaw);
+    if (!isNum(score) || Math.abs(score) > 1e9) fail("CSV_SCORE_LINE_" + r.line);
+    return { label: label, tokens: tokens, score: score, line: r.line };
+  });
+  return parsed;
+}
+function calcCsv(text) {
+  var rows = parseCsvStrict(text);
+  var byLabel = Object.create(null);
+  rows.forEach(function (r) {
+    if (!byLabel[r.label]) byLabel[r.label] = [];
+    byLabel[r.label].push(r);
+  });
+  var labels = Object.keys(byLabel).sort();
+  var perLabel = labels.map(function (lab) {
+    var g = byLabel[lab];
+    return { label: lab, count: g.length,
+      meanTokens: g.reduce(function (s, r) { return s + r.tokens; }, 0) / g.length,
+      meanScore: g.reduce(function (s, r) { return s + r.score; }, 0) / g.length };
+  });
+  var meanTokens = rows.reduce(function (s, r) { return s + r.tokens; }, 0) / rows.length;
+  var meanScore = rows.reduce(function (s, r) { return s + r.score; }, 0) / rows.length;
+  var cov = 0, varT = 0, varS = 0;
+  rows.forEach(function (r) {
+    cov += (r.tokens - meanTokens) * (r.score - meanScore);
+    varT += Math.pow(r.tokens - meanTokens, 2);
+    varS += Math.pow(r.score - meanScore, 2);
+  });
+  var correlation = (varT > 0 && varS > 0) ? cov / Math.sqrt(varT * varS) : null;
+  var scores = rows.map(function (r) { return r.score; });
+  return { rows: rows.length, labels: labels, perLabel: perLabel,
+    meanTokens: meanTokens, meanScore: meanScore, correlation: correlation,
+    minScore: Math.min.apply(null, scores), maxScore: Math.max.apply(null, scores) };
+}
+/* formula-injection guard for CSV export cells */
+function csvCell(v) {
+  var s = String(v);
+  if (/^\s*[=+\-@\t\r]/.test(s) && !/^-\d+(\.\d+)?([eE][+-]?\d+)?$/.test(s)) s = "'" + s;
+  if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+window.LAB88 = { tokenize: tokenize, wordTokens: wordTokens,
+  calcTextStats: calcTextStats, calcTfIdf: calcTfIdf, calcBm25: calcBm25,
+  calcNgram: calcNgram, calcNaiveBayes: calcNaiveBayes,
+  calcSentiment: calcSentiment, calcEditDistance: calcEditDistance,
+  calcTextRank: calcTextRank, calcPpmi: calcPpmi, calcCsv: calcCsv,
+  parseCsvStrict: parseCsvStrict, csvCell: csvCell,
+  MAX_TEXT: MAX_TEXT, MAX_ROWS: MAX_ROWS };
+})();
+</script>
+<script>
+"use strict";
+var F = window.LAB88;
+var lang = "ar";
+var state = { results: {}, errors: {}, values: {} };
+var SYNTH = { ar: "عيّنة اصطناعية موسومة", en: "labelled synthetic sample" };
+var UI = {
+  ar: { heroTitle: "مختبر هندسة معالجة اللغة الطبيعية وذكاء اللغة",
+    heroSub: "LAB 88 — عشر وحدات NLP حقيقية تُحسب فعلياً في متصفحك على نصوصك القابلة للتحرير: تقطيع وزيبف، TF-IDF، BM25، نماذج n-gram، بايز ساذج، مشاعر معجمية، مسافة تحرير، TextRank، تضمينات PPMI، وتحليل CSV صارم.",
+    heroHonest: "بصراحة: هذا المختبر لا يشغّل نموذجاً لغوياً كبيراً (LLM). كل وحدة خوارزمية كلاسيكية معلنة بمعادلتها وحدودها، والعينات الافتراضية اصطناعية موسومة — عدّلها بنصوصك وتتحدث كل النتائج فوراً.",
+    chips: ["المطور مرتضى / Developer Mortada", "حساب حقيقي في المتصفح", "عربي RTL / English LTR", "بلا مكتبات خارجية"],
+    dash: "لوحة التحكم الحية", dashSub: "11 مؤشراً محسوباً من الوحدات العشر الآن — عدّل أي مدخل فتتحدث المؤشرات والرسوم. المؤشر غير المتاح يعني أن وحدته فيها خطأ إدخال حالياً، ولا نعرض قيمة قديمة.",
+    kpiNote: "المصدر: حسابات الوحدات 1–10 على المدخلات الحالية؛ النصوص الافتراضية عينات اصطناعية موسومة، فالمؤشرات تصف تلك العينات لا أي لغة أو منتج حقيقي.",
+    log: "سجل الأحداث", expJson: "تصدير JSON", expCsv: "تصدير CSV",
+    dashChart: "أكثر 10 كلمات تكراراً في نص الوحدة 1 (بيانات حقيقية من مدخلك)",
+    unavailable: "غير متاح", synthetic: "اصطناعية افتراضياً",
+    errPrefix: "خطأ إدخال: ", recomputed: "أُعيد حساب الوحدات العشر من المدخلات الحالية",
+    opened: "فُتح المختبر وحُسبت المؤشرات من العينات الافتراضية الاصطناعية الموسومة",
+    exported: "صُدّرت النتائج الحالية مع مصدرها", langSwitched: "بُدّلت لغة الواجهة",
+    footer: "المطور مرتضى / Developer Mortada — MURTAZA ENGINEERING & TECHNOLOGY LABS · LAB 88",
+    contact: "التواصل", limits: "الحدود:", formula: "المعادلة / الخوارزمية",
+    nav: ["اللوحة", "تقطيع", "TF-IDF", "BM25", "N-gram", "بايز", "مشاعر", "تحرير", "TextRank", "PPMI", "CSV"] },
+  en: { heroTitle: "Natural Language Processing & Language AI Engineering Lab",
+    heroSub: "LAB 88 — ten real NLP modules computed live in your browser on your editable texts: tokenization & Zipf, TF-IDF, BM25, n-gram models, Naive Bayes, lexicon sentiment, edit distance, TextRank, PPMI embeddings, and strict CSV analysis.",
+    heroHonest: "Honestly: this lab does NOT run a large language model (LLM). Every module is a declared classical algorithm with its equation and limits, and the default samples are labelled synthetic — edit them with your own texts and every result updates immediately.",
+    chips: ["المطور مرتضى / Developer Mortada", "Real in-browser computation", "Arabic RTL / English LTR", "No external libraries"],
+    dash: "Live dashboard", dashSub: "11 KPIs computed from the ten modules right now — edit any input and the KPIs and charts update. An unavailable KPI means its module currently has an input error; we never show a stale value.",
+    kpiNote: "Source: modules 1–10 computed on the current inputs; the default texts are labelled synthetic samples, so the KPIs describe those samples, not any real language or product.",
+    log: "Event log", expJson: "Export JSON", expCsv: "Export CSV",
+    dashChart: "Top 10 most frequent words in module 1 text (real data from your input)",
+    unavailable: "Unavailable", synthetic: "synthetic by default",
+    errPrefix: "Input error: ", recomputed: "Recomputed all ten modules from the current inputs",
+    opened: "Lab opened; KPIs computed from the labelled synthetic default samples",
+    exported: "Exported current results with provenance", langSwitched: "Interface language switched",
+    footer: "المطور مرتضى / Developer Mortada — MURTAZA ENGINEERING & TECHNOLOGY LABS · LAB 88",
+    contact: "Contact", limits: "Limits:", formula: "Equation / algorithm",
+    nav: ["Dashboard", "Tokens", "TF-IDF", "BM25", "N-gram", "Bayes", "Sentiment", "Edit", "TextRank", "PPMI", "CSV"] }
+};
+var ERRORS = {
+  EMPTY_TEXT: ["النص فارغ", "Text is empty"], TEXT_TOO_LONG: ["النص أطول من الحد المعلن (20000 حرف)", "Text exceeds the declared 20,000-character cap"],
+  NO_WORD_TOKENS: ["لا توجد رموز كلمات في النص", "No word tokens in the text"],
+  NEED_TWO_DOCS: ["يلزم مستندان على الأقل (سطر لكل مستند)", "Need at least two documents (one per line)"],
+  TOO_MANY_DOCS: ["المستندات أكثر من 50", "More than 50 documents"],
+  DOC_NO_WORDS: ["مستند بلا كلمات", "A document has no words"],
+  EMPTY_QUERY: ["الاستعلام فارغ", "Query is empty"],
+  K1_RANGE: ["k1 يجب أن يكون بين 0 و5", "k1 must be between 0 and 5"],
+  B_RANGE: ["b يجب أن يكون بين 0 و1", "b must be between 0 and 1"],
+  K_RANGE: ["k يجب أن يكون بين 0.0001 و10", "k must be between 0.0001 and 10"],
+  TRAIN_TOO_SHORT: ["نص التدريب قصير جداً", "Training text is too short"],
+  EMPTY_TEST: ["نص الاختبار فارغ", "Test text is empty"],
+  NEED_FOUR_LINES: ["يلزم 4 أسطر مصنّفة على الأقل", "Need at least 4 labelled lines"],
+  TOO_MANY_LINES: ["أسطر أكثر من الحد المعلن", "Too many lines"],
+  NEED_TWO_CLASSES: ["يلزم صنفان على الأقل", "Need at least two classes"],
+  ALPHA_RANGE: ["alpha يجب أن يكون بين 0.0001 و100", "alpha must be between 0.0001 and 100"],
+  EMPTY_LEXICON: ["المعجم فارغ", "Lexicon is empty"],
+  LEXICON_TOO_BIG: ["المعجم أكبر من 500 سطر", "Lexicon over 500 lines"],
+  EMPTY_WORD: ["الكلمة فارغة", "Word is empty"],
+  WORD_TOO_LONG: ["الكلمة أطول من 30 حرفاً", "Word over 30 characters"],
+  VOCAB_TOO_BIG: ["المفردات أكثر من 1000", "Vocabulary over 1,000 entries"],
+  NEED_TWO_SENTENCES: ["يلزم جملتان على الأقل", "Need at least two sentences"],
+  TOO_MANY_SENTENCES: ["الجمل أكثر من 100", "More than 100 sentences"],
+  TOPN_RANGE: ["عدد الجمل يجب أن يكون عدداً صحيحاً بين 1 و20", "Top-N must be an integer 1–20"],
+  WINDOW_RANGE: ["النافذة يجب أن تكون عدداً صحيحاً بين 1 و10", "Window must be an integer 1–10"],
+  CORPUS_TOO_SMALL: ["المدونة صغيرة جداً", "Corpus is too small"],
+  QUERY_NOT_IN_VOCAB: ["كلمة الاستعلام ليست في مفردات المدونة (أو خارج أعلى 60)", "Query word is not in the corpus vocabulary (or outside the top 60)"],
+  NO_PAIRS: ["لا أزواج تجاور", "No co-occurrence pairs"],
+  CSV_EMPTY: ["CSV فارغ", "CSV is empty"],
+  CSV_TOO_BIG: ["CSV أكبر من الحد المعلن", "CSV exceeds the declared size cap"],
+  CSV_NO_DATA: ["لا صفوف بيانات بعد الترويسة", "No data rows after the header"],
+  CSV_TOO_MANY_ROWS: ["الصفوف أكثر من 5000", "More than 5,000 rows"],
+  QUERY_TOO_LONG: ["الاستعلام أكثر من 20 مصطلحاً فريداً", "Query over 20 unique terms"],
+  TOO_MANY_CLASSES: ["الأصناف أكثر من 20", "More than 20 classes"]
+};
+function errText(code) {
+  var m = ERRORS[code];
+  if (m) return m[lang === "ar" ? 0 : 1] + " (" + code + ")";
+  var line = /_LINE_(\d+)$/.exec(code || "");
+  if (line) {
+    var hints = {
+      BAD_LABEL: ["الصيغة المطلوبة label|text", "expected label|text"],
+      BAD_LEXICON: ["الصيغة المطلوبة word=score بين ‎-5 و5", "expected word=score between -5 and 5"],
+      DUP_LEXICON: ["كلمة مكررة في المعجم", "duplicate lexicon word"],
+      BAD_VOCAB: ["الصيغة المطلوبة word:freq", "expected word:freq"],
+      CSV_BAD_HEADER: ["الترويسة يجب أن تكون حرفياً label,tokens,score", "header must be exactly label,tokens,score"],
+      CSV_FIELDS: ["يلزم 3 حقول label,tokens,score", "expected 3 fields label,tokens,score"],
+      CSV_LABEL: ["وسم فارغ أو طويل أو فيه محارف تحكم", "empty/overlong/control-character label"],
+      CSV_TOKENS: ["tokens عدد صحيح غير سالب", "tokens must be a non-negative integer"],
+      CSV_SCORE: ["score رقم عشري صالح", "score must be a valid decimal number"],
+      CSV_QUOTE: ["اقتباس في موضع غير صالح", "misplaced quote"],
+      CSV_UNCLOSED_QUOTE: ["اقتباس غير مغلق", "unclosed quote"],
+      CSV_CR: ["محرف CR شارد؛ استخدم CRLF أو LF", "stray CR; use CRLF or LF"]
+    };
+    var prefix = code.replace(/_LINE_\d+$/, ""), hint = hints[prefix];
+    return (lang === "ar" ? "سطر غير صالح رقم " : "Malformed line ") + line[1] +
+      (hint ? " — " + hint[lang === "ar" ? 0 : 1] : "") + " (" + code + ")";
+  }
+  return code || "ERROR";
+}
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function fmt(x, digits) {
+  if (x === null || x === undefined || !isFinite(x)) return "—";
+  return Number(x).toFixed(digits === undefined ? 4 : digits);
+}
+function tbl(headers, rows) {
+  var h = "<div class=\"tblWrap\"><table><thead><tr>" +
+    headers.map(function (x) { return "<th scope=\"col\">" + esc(x) + "</th>"; }).join("") + "</tr></thead><tbody>";
+  rows.forEach(function (r) {
+    h += "<tr>" + r.map(function (c, i) {
+      return "<td" + (i > 0 ? " class=\"num\"" : "") + ">" + c + "</td>";
+    }).join("") + "</tr>";
+  });
+  return h + "</tbody></table></div>";
+}
+var DEFAULTS = {
+  m1_text: "Language models learn from text data. The model reads text and the data teaches the model. Words carry meaning and meaning grows with context. اللغة تحمل المعنى والنص يحمل اللغة. البيانات تعلّم النموذج والنموذج يقرأ النص. Language data and text data shape every language model.",
+  m2_corpus: "The language model learns word patterns from text data\nFootball teams train hard and win matches with strong defence\nFresh bread and sweet dates make a simple breakfast\nData models predict text and language patterns from words",
+  m3_corpus: "The language model learns word patterns from text data\nFootball teams train hard and win matches with strong defence\nFresh bread and sweet dates make a simple breakfast\nData models predict text and language patterns from words",
+  m3_query: "language model data", m3_k1: "1.5", m3_b: "0.75",
+  m4_train: "the model reads the text and the model learns the words. the data teaches the model and the words carry meaning. language data helps the model predict the next word. the model predicts words from the text data.",
+  m4_test: "the model learns the words and predicts the next word",
+  m4_k: "0.1", m4_context: "the model",
+  m5_train: "tech|the computer software runs fast on the new chip\ntech|software code and data systems power the computer\ntech|the new phone chip runs software and apps fast\ntech|computer data and code build modern software systems\nsport|the football team wins the match with strong defence\nsport|players train hard and score goals in the match\nsport|the team coach plans defence and attack for football\nsport|strong players win matches and score late goals\nfood|fresh bread and sweet dates make a simple breakfast\nfood|the cook bakes bread and serves hot soup\nfood|sweet fruit and fresh juice make a healthy breakfast\nfood|hot soup and fresh bread warm the winter table",
+  m5_test: "the computer software runs fast", m5_alpha: "1",
+  m6_reviews: "I love this fast and beautiful app\nThe service was not good and the food was cold\nهذا المنتج رائع والخدمة ممتازة جدا\nالتطبيق بطيء والخدمة سيئة\nVery good quality but not excellent",
+  m6_lexicon: "love=3\nfast=1\nbeautiful=2\ngood=2\nexcellent=4\ncold=-1\nbad=-3\nslow=-2\nرائع=3\nرائعة=3\nممتازة=3\nممتاز=3\nسيئة=-3\nسيئ=-3\nبطيء=-2\nبطيئة=-2\nجميل=2\nجميلة=2\nزين=2",
+  m7_a: "language", m7_b: "langauge",
+  m7_vocab: "language:120\nlanguages:40\nluggage:15\nlanguid:5\nmanage:60\nlineage:8",
+  m8_text: "Natural language processing lets computers analyse human text. Tokenization splits text into words and punctuation. Language models learn word patterns from large text collections. Retrieval systems rank documents by matching query words. Embeddings place similar words near each other in vector space. Careful evaluation keeps language systems honest and useful.",
+  m8_topn: "2",
+  m9_corpus: "the model learns language from text data\nthe model predicts words from language context\ndata teaches the model word patterns\nlanguage words carry meaning in context\ntext data helps the model learn patterns\nmeaning grows when words share context",
+  m9_window: "2", m9_query: "model",
+  m10_csv: "label,tokens,score\ntech,120,0.82\ntech,95,0.74\ntech,140,0.88\nsport,80,0.61\nsport,110,0.69\nfood,60,0.55\nfood,75,0.63\nfood,90,0.71"
+};
+function T(ar, en) { return { ar: ar, en: en }; }
+var MODULES = [
+ { id: "m1", title: T("التقطيع وإحصاء النص وقانون زيبف", "Tokenization, text statistics & Zipf's law"),
+   sub: T("نص قابل للتحرير (افتراضياً عيّنة اصطناعية موسومة ثنائية اللغة). تقطيع واعٍ بيونيكود: كلمات وأرقام وعلامات ترقيم منفصلة، مع طيّ حالة الأحرف.",
+          "Editable text (default: labelled synthetic bilingual sample). Unicode-aware tokenization: words/numbers and separate punctuation, case-folded."),
+   formula: "TTR = types/tokens · Zipf: log f(r) ≈ a + s·log r (least squares)",
+   limits: T("التقطيع قاعدي لا صرفي: لا يفصل اللواصق العربية ولا يعالج الاختصارات؛ ميل زيبف على نص قصير وصفي فقط وليس قانوناً مثبتاً.",
+             "Rule-based, not morphological: Arabic clitics are not split and abbreviations are not handled; the Zipf slope on a short text is descriptive only, not a proven law."),
+   fields: [{ id: "m1_text", type: "textarea", label: T("النص", "Text") }] },
+ { id: "m2", title: T("TF-IDF وتشابه المستندات", "TF-IDF & document similarity"),
+   sub: T("مدونة صغيرة قابلة للتحرير، مستند في كل سطر (افتراضياً 4 مستندات اصطناعية موسومة).",
+          "Small editable corpus, one document per line (default: 4 labelled synthetic documents)."),
+   formula: "tf = count/docLength · idf = ln((1+N)/(1+df)) + 1 · cosine(a,b) = a·b/(|a||b|)",
+   limits: T("حقيبة كلمات: ترتيب الكلمات والمعنى السياقي مفقودان؛ IDF هنا الصيغة الممهّدة المعلنة أعلاه وليست صيغة أخرى؛ كسر تعادل أعلى وزن: المستند الأبكر ثم أبجدياً.",
+             "Bag of words: word order and contextual meaning are lost; IDF here is the declared smoothed variant above, not another formula; top-weight ties break by earliest document, then alphabetically."),
+   fields: [{ id: "m2_corpus", type: "textarea", label: T("المدونة (مستند/سطر)", "Corpus (one doc per line)") }] },
+ { id: "m3", title: T("استرجاع BM25", "BM25 retrieval"),
+   sub: T("نفس فكرة المدونة مع استعلام وبارامترات k1 وb قابلة للتحرير، ومساهمة كل مصطلح ظاهرة.",
+          "Corpus plus query with editable k1 and b, and every term's contribution shown."),
+   formula: "score = Σ idf(t)·tf(t)(k1+1)/(tf(t)+k1(1−b+b·dl/avgdl)) · idf = ln(1+(N−df+0.5)/(df+0.5))",
+   limits: T("مصطلحات الاستعلام الفريدة تُحسب مرة واحدة؛ لا مرادفات ولا فهم دلالي — مطابقة معجمية فقط.",
+             "Unique query terms count once; no synonyms or semantic understanding — lexical matching only."),
+   fields: [{ id: "m3_corpus", type: "textarea", label: T("المدونة (مستند/سطر)", "Corpus (one doc per line)") },
+     { id: "m3_query", type: "text", label: T("الاستعلام", "Query") },
+     { id: "m3_k1", type: "number", label: T("k1 (0–5)", "k1 (0–5)") },
+     { id: "m3_b", type: "number", label: T("b (0–1)", "b (0–1)") }] },
+ { id: "m4", title: T("نموذج لغة N-gram والحيرة", "N-gram language model & perplexity"),
+   sub: T("تدريب على نص قابل للتحرير، تنعيم add-k، حيرة على نص اختبار منفصل، وتنبؤ بالكلمة التالية.",
+          "Train on editable text, add-k smoothing, perplexity on a separate test text, next-word prediction."),
+   formula: "P(w|prev) = (c(prev,w)+k)/(c(prev)+k·(V+1)) · <unk> reserved · PP = exp(−(1/N)Σ ln P)",
+   limits: T("سياق كلمة واحدة فقط (bigram)؛ الكلمات خارج المفردات تأخذ كتلة التنعيم فقط وتُعدّ وتُعلن؛ ليس نموذجاً لغوياً كبيراً.",
+             "One-word context only (bigram); out-of-vocabulary words get smoothing mass only and are counted and declared; this is not a large language model."),
+   fields: [{ id: "m4_train", type: "textarea", label: T("نص التدريب", "Training text") },
+     { id: "m4_test", type: "textarea", label: T("نص الاختبار (محتجَب)", "Held-out test text") },
+     { id: "m4_k", type: "number", label: T("k التنعيم (0.0001–10)", "Smoothing k (0.0001–10)") },
+     { id: "m4_context", type: "text", label: T("سياق التنبؤ", "Prediction context") }] },
+ { id: "m5", title: T("تصنيف نص ببايز الساذج", "Naive Bayes text classification"),
+   sub: T("أسطر مصنّفة بصيغة label|text قابلة للتحرير (افتراضياً اصطناعية موسومة)، تنعيم لابلاس alpha، ودقة ترك-واحد-خارجاً.",
+          "Editable labelled lines as label|text (default labelled synthetic), Laplace alpha, leave-one-out accuracy."),
+   formula: "P(c|d) ∝ P(c)·Π (count(w,c)+α)/(tokens(c)+α·V) — log-space, normalized",
+   limits: T("افتراض استقلال الكلمات ساذج فعلاً؛ الاحتمالات البعدية غالباً مفرطة الثقة؛ الدقة بترك-واحد-خارجاً على عيّنة صغيرة تقدير خشن.",
+             "The word-independence assumption is genuinely naive; posteriors are often overconfident; leave-one-out accuracy on a tiny sample is a rough estimate."),
+   fields: [{ id: "m5_train", type: "textarea", label: T("التدريب label|text", "Training label|text"), mono: true },
+     { id: "m5_test", type: "text", label: T("نص للتصنيف", "Text to classify") },
+     { id: "m5_alpha", type: "number", label: T("alpha (0.0001–100)", "alpha (0.0001–100)") }] },
+ { id: "m6", title: T("تحليل مشاعر معجمي", "Lexicon sentiment analysis"),
+   sub: T("معجم صغير معلن قابل للتحرير (EN+AR) مع نافذة نفي من 3 كلمات ومكثّفات؛ المراجعات الافتراضية اصطناعية موسومة.",
+          "Small declared editable lexicon (EN+AR) with a 3-word negation window and intensifiers; default reviews are labelled synthetic."),
+   formula: "score = Σ lexicon(w)·intensifier·(−1 if negated within previous 3 words)",
+   limits: T("طريقة معجمية فقط: السخرية والسياق والتراكيب لا تُفهم؛ المعجم الصغير المعلن ليس حقيقة مشاعر.",
+             "Lexicon method only: sarcasm, context and constructions are not understood; the small declared lexicon is not sentiment truth."),
+   fields: [{ id: "m6_reviews", type: "textarea", label: T("المراجعات (سطر/مراجعة)", "Reviews (one per line)") },
+     { id: "m6_lexicon", type: "textarea", label: T("المعجم word=score (−5..5)", "Lexicon word=score (−5..5)"), mono: true }] },
+ { id: "m7", title: T("مسافة التحرير وتصحيح الإملاء", "Edit distance & spelling correction"),
+   sub: T("ليفنشتاين بجدول برمجة ديناميكية ظاهر ومسار محاذاة، وترتيب مرشحين من مفردات قابلة للتحرير word:freq.",
+          "Levenshtein with the full DP table and alignment path, plus candidate ranking from an editable word:freq vocabulary."),
+   formula: "dp[i][j] = min(delete+1, insert+1, substitute+(a≠b))",
+   limits: T("لا تبديل مواضع (transposition) كعملية واحدة — يكلّف عمليتين هنا؛ الترتيب بالمسافة ثم التكرار المعلن فقط.",
+             "No single transposition operation — it costs two edits here; ranking is by distance then declared frequency only."),
+   fields: [{ id: "m7_a", type: "text", label: T("الكلمة أ (المكتوبة)", "Word A (typed)") },
+     { id: "m7_b", type: "text", label: T("الكلمة ب (المقصودة)", "Word B (intended)") },
+     { id: "m7_vocab", type: "textarea", label: T("المفردات word:freq", "Vocabulary word:freq"), mono: true }] },
+ { id: "m8", title: T("تلخيص استخراجي TextRank", "Extractive summarization (TextRank)"),
+   sub: T("رسم تشابه جمل (جيب تمام على TF) وPageRank حتى التقارب؛ النص الافتراضي اصطناعي موسوم.",
+          "Sentence similarity graph (cosine over TF) with PageRank to convergence; default text is labelled synthetic."),
+   formula: "PR(i) = (1−d)/N + d·Σ sim(j,i)/out(j)·PR(j) · d=0.85, tol=1e-6, max 200 iter",
+   limits: T("استخراجي فقط: يختار جملاً موجودة ولا يولّد نصاً؛ الجمل المنعزلة توزّع كتلتها بالتساوي (معلن).",
+             "Extractive only: it selects existing sentences and generates nothing; dangling sentences distribute their mass uniformly (declared)."),
+   fields: [{ id: "m8_text", type: "textarea", label: T("النص متعدد الجمل", "Multi-sentence text") },
+     { id: "m8_topn", type: "number", label: T("عدد جمل الملخص (1–20)", "Summary sentences (1–20)") }] },
+ { id: "m9", title: T("تضمينات PPMI من المدونة", "PPMI word embeddings from the corpus"),
+   sub: T("تجاور بنافذة قابلة للتحرير، مصفوفة PPMI، أقرب جيران بجيب التمام، وإسقاط PCA ثنائي الأبعاد.",
+          "Editable-window co-occurrence, PPMI matrix, cosine nearest neighbours, and a 2D PCA projection."),
+   formula: "PPMI(w,c) = max(0, log2 P(w,c)/(P(w)P(c))) · PCA by Jacobi eigendecomposition",
+   limits: T("مبنية من مدونتك الصغيرة فقط — ليست مدربة مسبقاً؛ مدونة صغيرة = جيران صاخبون؛ المفردات مقصوصة لأعلى 60 تكراراً؛ كلمات الوقف لا تُحذف فقد تتصدر الجيران.",
+             "Built from your small corpus only — not pretrained; a small corpus means noisy neighbours; vocabulary is capped at the top 60 by frequency; stopwords are not removed and may top the neighbours."),
+   fields: [{ id: "m9_corpus", type: "textarea", label: T("المدونة (سطر/جملة)", "Corpus (one sentence per line)") },
+     { id: "m9_window", type: "number", label: T("نافذة التجاور (1–10)", "Co-occurrence window (1–10)") },
+     { id: "m9_query", type: "text", label: T("كلمة الاستعلام", "Query word") }] },
+ { id: "m10", title: T("تحليل مجموعة نصوص CSV صارم", "Strict CSV text-dataset analysis"),
+   sub: T("مخطط صارم label,tokens,score؛ حقول مقتبسة مدعومة، والصفوف الفاسدة تُرفض برقم السطر، بلا تطبيع صامت. العيّنة الافتراضية اصطناعية موسومة.",
+          "Strict schema label,tokens,score; quoted fields supported, malformed rows rejected with line numbers, no silent normalization. Default sample is labelled synthetic."),
+   formula: "per-label means · Pearson r(tokens, score) · row cap 5000",
+   limits: T("الترويسة يجب أن تطابق المخطط حرفياً وبنفس الترتيب؛ الارتباط لا يعني سببية؛ التباين الصفري يجعل r غير متاح بصراحة.",
+             "The header must match the schema exactly and in order; correlation is not causation; zero variance makes r honestly unavailable."),
+   fields: [{ id: "m10_csv", type: "textarea", label: T("CSV", "CSV"), mono: true }] }
+];
+function L(o) { return o[lang]; }
+function collectValues() {
+  MODULES.forEach(function (m) { m.fields.forEach(function (f) {
+    var el = document.getElementById(f.id);
+    if (el) state.values[f.id] = el.value;
+  }); });
+}
+function renderStatic() {
+  var u = UI[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  var langBtnEl = document.getElementById("langBtn");
+  langBtnEl.textContent = lang === "ar" ? "English" : "العربية";
+  langBtnEl.setAttribute("aria-label", langBtnEl.textContent + " — Switch language / تبديل اللغة");
+  document.getElementById("skipLink").textContent = lang === "ar" ? "تخطَّ إلى لوحة التحكم" : "Skip to dashboard";
+  document.getElementById("heroTitle").textContent = u.heroTitle;
+  document.getElementById("heroSub").textContent = u.heroSub;
+  document.getElementById("heroHonest").textContent = u.heroHonest;
+  document.getElementById("heroChips").innerHTML = u.chips.map(function (c) {
+    return "<span class=\"chip\">" + esc(c) + "</span>"; }).join("");
+  document.getElementById("dashTitle").textContent = u.dash;
+  document.getElementById("dashSub").textContent = u.dashSub;
+  document.getElementById("kpiNote").textContent = u.kpiNote;
+  document.getElementById("logTitle").textContent = u.log;
+  document.getElementById("exportJson").textContent = u.expJson;
+  document.getElementById("exportCsv").textContent = u.expCsv;
+  var anchors = ["#dashboard", "#m1", "#m2", "#m3", "#m4", "#m5", "#m6", "#m7", "#m8", "#m9", "#m10"];
+  document.getElementById("navLinks").innerHTML = u.nav.map(function (n, i) {
+    return "<a href=\"" + anchors[i] + "\">" + esc(n) + "</a>"; }).join("");
+  document.getElementById("footer").innerHTML =
+    "<p><strong>" + esc(u.footer) + "</strong></p><p>" + esc(u.contact) +
+    ": Instagram <a href=\"https://instagram.com/hd34\" target=\"_blank\" rel=\"noopener\">@hd34</a>" +
+    " · <a href=\"tel:+17633422732\">+17633422732</a> · <a href=\"tel:+447576061496\">+447576061496</a></p>";
+  var html = MODULES.map(function (m, i) {
+    var fields = m.fields.map(function (f) {
+      var val = state.values[f.id] !== undefined ? state.values[f.id] : DEFAULTS[f.id];
+      var label = "<label for=\"" + f.id + "\">" + esc(L(f.label));
+      if (f.type === "textarea")
+        return label + "<textarea id=\"" + f.id + "\" dir=\"auto\"" + (f.mono ? " class=\"mono\"" : "") +
+          ">" + esc(val) + "</textarea></label>" +
+          "<span id=\"" + f.id + "_err\" hidden></span>";
+      var range = NUMERIC_FIELDS[f.id];
+      return label + "<input id=\"" + f.id + "\" type=\"" + (f.type === "number" ? "number" : "text") +
+        "\" dir=\"" + (f.type === "number" ? "ltr" : "auto") + "\"" +
+        (range ? " min=\"" + range[0] + "\" max=\"" + range[1] + "\" step=\"" +
+          ((f.id === "m8_topn" || f.id === "m9_window") ? "1" : "any") + "\"" : "") +
+        " value=\"" + esc(val) + "\"></label>" +
+        "<span id=\"" + f.id + "_err\" hidden></span>";
+    }).join("");
+    return "<section class=\"card\" id=\"" + m.id + "\" aria-labelledby=\"" + m.id + "_title\">" +
+      "<h2 id=\"" + m.id + "_title\"><span class=\"num\">" + (i + 1) + "</span>" + esc(L(m.title)) +
+      "<span class=\"synth\">" + esc(SYNTH[lang]) + "</span></h2>" +
+      "<p class=\"sub\">" + esc(L(m.sub)) + "</p>" +
+      "<div class=\"formula\" aria-label=\"" + esc(u.formula) + "\">" + esc(m.formula) + "</div>" +
+      "<div class=\"grid\">" + fields + "</div>" +
+      "<div class=\"err\" id=\"" + m.id + "_err\" role=\"alert\"></div>" +
+      "<div class=\"out\" id=\"" + m.id + "_out\"></div>" +
+      "<div class=\"limits\"><strong>" + esc(u.limits) + "</strong> " + esc(L(m.limits)) + "</div></section>";
+  }).join("");
+  document.getElementById("modules").innerHTML = html;
+  MODULES.forEach(function (m) { m.fields.forEach(function (f) {
+    var el = document.getElementById(f.id);
+    if (el) el.addEventListener("input", function () { scheduleCompute(m.id); });
+  }); });
+}
+var computeTimer = null, pendingModule = null;
+function scheduleCompute(moduleId) {
+  pendingModule = pendingModule && pendingModule !== moduleId ? null : moduleId;
+  if (computeTimer) clearTimeout(computeTimer);
+  computeTimer = setTimeout(function () {
+    var only = pendingModule; pendingModule = null; computeTimer = null;
+    computeAll(true, only);
+  }, 250);
+}
+function flushCompute() {
+  if (!computeTimer) return;
+  clearTimeout(computeTimer); computeTimer = null;
+  var only = pendingModule; pendingModule = null;
+  computeAll(false, only);
+}
+function numVal(id) {
+  var el = document.getElementById(id);
+  var raw = el ? el.value.trim() : "";
+  var v = raw === "" ? NaN : Number(raw);
+  return v;
+}
+function markInvalid(id, invalid) {
+  var el = document.getElementById(id), err = document.getElementById(id + "_err");
+  if (!el) return;
+  if (invalid) {
+    el.setAttribute("aria-invalid", "true");
+    el.setAttribute("aria-describedby", id + "_err");
+    if (err) { err.hidden = false; var r = NUMERIC_FIELDS[id];
+      err.textContent = (lang === "ar" ? "قيمة غير صالحة" : "Invalid value") +
+        (r ? " (" + r[0] + "–" + r[1] + ")" : ""); }
+  } else {
+    el.removeAttribute("aria-invalid");
+    el.removeAttribute("aria-describedby");
+    if (err) { err.hidden = true; err.textContent = ""; }
+  }
+}
+var RUNNERS = {
+  m1: function () { return F.calcTextStats(document.getElementById("m1_text").value); },
+  m2: function () { return F.calcTfIdf(document.getElementById("m2_corpus").value); },
+  m3: function () { return F.calcBm25(document.getElementById("m3_corpus").value,
+    document.getElementById("m3_query").value, numVal("m3_k1"), numVal("m3_b")); },
+  m4: function () { return F.calcNgram(document.getElementById("m4_train").value,
+    document.getElementById("m4_test").value, numVal("m4_k"),
+    document.getElementById("m4_context").value); },
+  m5: function () { return F.calcNaiveBayes(document.getElementById("m5_train").value,
+    document.getElementById("m5_test").value, numVal("m5_alpha")); },
+  m6: function () { return F.calcSentiment(document.getElementById("m6_reviews").value,
+    document.getElementById("m6_lexicon").value); },
+  m7: function () { return F.calcEditDistance(document.getElementById("m7_a").value,
+    document.getElementById("m7_b").value, document.getElementById("m7_vocab").value); },
+  m8: function () { return F.calcTextRank(document.getElementById("m8_text").value, numVal("m8_topn")); },
+  m9: function () { return F.calcPpmi(document.getElementById("m9_corpus").value,
+    numVal("m9_window"), document.getElementById("m9_query").value); },
+  m10: function () { return F.calcCsv(document.getElementById("m10_csv").value); }
+};
+var NUMERIC_FIELDS = { m3_k1: [0, 5], m3_b: [0, 1], m4_k: [0.0001, 10], m5_alpha: [0.0001, 100],
+  m8_topn: [1, 20], m9_window: [1, 10] };
+function validateNumeric() {
+  Object.keys(NUMERIC_FIELDS).forEach(function (id) {
+    var v = numVal(id), r = NUMERIC_FIELDS[id];
+    markInvalid(id, !(isFinite(v) && v >= r[0] && v <= r[1] &&
+      ((id !== "m8_topn" && id !== "m9_window") || Math.floor(v) === v)));
+  });
+}
+function computeAll(logIt, onlyModule) {
+  validateNumeric();
+  MODULES.forEach(function (m) {
+    if (onlyModule && m.id !== onlyModule) return;
+    var errEl = document.getElementById(m.id + "_err");
+    var outEl = document.getElementById(m.id + "_out");
+    try {
+      var r = RUNNERS[m.id]();
+      state.results[m.id] = r; delete state.errors[m.id];
+      if (errEl) { errEl.classList.remove("show"); errEl.textContent = ""; }
+      if (outEl) outEl.innerHTML = RENDER[m.id](r);
+      if (CHARTS[m.id]) CHARTS[m.id](r);
+      m.fields.forEach(function (f) { var fe = document.getElementById(f.id);
+        if (fe && !NUMERIC_FIELDS[f.id]) { fe.removeAttribute("aria-invalid"); fe.removeAttribute("aria-describedby"); } });
+    } catch (e) {
+      state.results[m.id] = null; state.errors[m.id] = e.message;
+      if (errEl) { errEl.classList.add("show"); errEl.textContent = UI[lang].errPrefix + errText(e.message); }
+      if (outEl) outEl.innerHTML = "";
+      m.fields.forEach(function (f) { var fe = document.getElementById(f.id);
+        if (fe) { fe.setAttribute("aria-invalid", "true"); fe.setAttribute("aria-describedby", m.id + "_err"); } });
+    }
+  });
+  renderKpis();
+  drawDashChart();
+  if (logIt) addLog(UI[lang].recomputed);
+}
+var KPI_DEFS = [
+  { mod: "m1", label: T("رموز كلمات (و1)", "Word tokens (M1)"),
+    val: function (r) { return r.wordTokens; }, show: function (r) { return String(r.wordTokens); },
+    def: T("أنواع مميزة: ", "distinct types: "), extra: function (r) { return r.types; } },
+  { mod: "m1", label: T("ميل زيبف (و1)", "Zipf slope (M1)"),
+    val: function (r) { return r.zipf ? r.zipf.slope : null; },
+    show: function (r) { return r.zipf ? fmt(r.zipf.slope, 3) : null; },
+    def: T("انحدار log-log؛ R²=", "log-log regression; R²="),
+    extra: function (r) { return r.zipf && r.zipf.r2 !== null ? fmt(r.zipf.r2, 3) : "—"; } },
+  { mod: "m2", label: T("أعلى TF-IDF (و2)", "Top TF-IDF weight (M2)"),
+    val: function (r) { return r.topOverall.weight; }, show: function (r) { return fmt(r.topOverall.weight, 4); },
+    def: T("المصطلح: ", "term: "), extra: function (r) { return r.topOverall.term; } },
+  { mod: "m3", label: T("أعلى درجة BM25 (و3)", "Top BM25 score (M3)"),
+    val: function (r) { return r.topScore; }, show: function (r) { return fmt(r.topScore, 4); },
+    def: T("المستند الأفضل: ", "best document: "), extra: function (r) { return "#" + (r.results[0].doc + 1); } },
+  { mod: "m4", label: T("حيرة bigram (و4)", "Bigram perplexity (M4)"),
+    val: function (r) { return r.bigramPerplexity; }, show: function (r) { return fmt(r.bigramPerplexity, 3); },
+    def: T("على نص الاختبار؛ OOV=", "on held-out text; OOV="), extra: function (r) { return r.oov + "/" + r.testTokens; } },
+  { mod: "m5", label: T("دقة بايز LOO (و5)", "Naive Bayes LOO accuracy (M5)"),
+    val: function (r) { return r.looAccuracy; }, show: function (r) { return fmt(r.looAccuracy * 100, 1) + "%"; },
+    def: T("كسر 0–1؛ ترك-واحد-خارجاً؛ ", "fraction 0–1; leave-one-out; "), extra: function (r) { return r.looCorrect + "/" + r.trainDocs; } },
+  { mod: "m6", label: T("متوسط المشاعر (و6)", "Mean sentiment (M6)"),
+    val: function (r) { return r.meanScore; }, show: function (r) { return fmt(r.meanScore, 3); },
+    def: T("معجمي؛ إيجابي/سلبي: ", "lexicon-based; pos/neg: "),
+    extra: function (r) { return r.positive + "/" + r.negative; } },
+  { mod: "m7", label: T("مسافة التحرير (و7)", "Edit distance (M7)"),
+    val: function (r) { return r.distance; }, show: function (r) { return String(r.distance); },
+    def: T("عمليات ليفنشتاين بين الكلمتين", "Levenshtein operations between the words"), extra: function () { return ""; } },
+  { mod: "m8", label: T("أعلى درجة TextRank (و8)", "Top TextRank score (M8)"),
+    val: function (r) { return r.topScore; }, show: function (r) { return fmt(r.topScore, 4); },
+    def: T("الجملة: ", "sentence: "), extra: function (r) { return "#" + (r.ranked[0].index + 1); } },
+  { mod: "m9", label: T("أقرب جار PPMI (و9)", "Nearest PPMI neighbour (M9)"),
+    val: function (r) { return r.nearestCosine; }, show: function (r) { return r.nearestCosine === null ? null : fmt(r.nearestCosine, 4); },
+    def: T("جيب تمام مع: ", "cosine with: "), extra: function (r) { return r.nearestWord; } },
+  { mod: "m10", label: T("متوسط درجة CSV (و10)", "CSV mean score (M10)"),
+    val: function (r) { return r.meanScore; }, show: function (r) { return fmt(r.meanScore, 4); },
+    def: T("صفوف صالحة: ", "valid rows: "), extra: function (r) { return r.rows; } }
+];
+function kpiValues() {
+  return KPI_DEFS.map(function (k) {
+    var r = state.results[k.mod];
+    if (!r) return { label: L(k.label), value: null, display: UI[lang].unavailable, def: "" };
+    var v = k.val(r), shown = k.show(r);
+    if (v === null || shown === null || !isFinite(v))
+      return { label: L(k.label), value: null, display: UI[lang].unavailable, def: "" };
+    return { label: L(k.label), value: v, display: shown,
+      def: L(k.def) + k.extra(r) + " · " + UI[lang].synthetic };
+  });
+}
+var prevKpiDisplay = [];
+function renderKpis() {
+  var vals = kpiValues();
+  document.getElementById("kpis").innerHTML = vals.map(function (k, i) {
+    var changed = prevKpiDisplay[i] !== undefined && prevKpiDisplay[i] !== k.display;
+    return "<div class=\"kpi" + (changed ? " pulse" : "") + "\"><div class=\"k\">" + esc(k.label) +
+      "</div><div class=\"v\">" + esc(k.display) + "</div><div class=\"d\">" + esc(k.def) + "</div></div>";
+  }).join("");
+  prevKpiDisplay = vals.map(function (k) { return k.display; });
+}
+function addLog(msg) {
+  var log = document.getElementById("eventLog");
+  if (!log) return;
+  var div = document.createElement("div");
+  var now = new Date();
+  div.textContent = now.toLocaleTimeString(lang === "ar" ? "ar-IQ" : "en-GB") + " — " + msg;
+  log.appendChild(div);
+  while (log.children.length > 30) log.removeChild(log.children[0]);
+}
+function setupCanvas(cv, h) {
+  if (!cv || !cv.getContext) return null;
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  var w = cv.clientWidth || 800;
+  cv.width = Math.round(w * dpr); cv.height = Math.round((h || 220) * dpr);
+  var ctx = cv.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx: ctx, w: w, h: h || 220 };
+}
+function barChart(id, labels, values, color) {
+  var s = setupCanvas(document.getElementById(id), 220);
+  if (!s || values.length === 0) return;
+  var ctx = s.ctx, max = Math.max.apply(null, values.map(Math.abs).concat([1e-9]));
+  var pad = 34, bw = (s.w - pad * 2) / values.length;
+  var hasNeg = values.some(function (v) { return v < 0; });
+  var zeroY = hasNeg ? (s.h - 44) / 2 + 12 : s.h - 34;
+  var scale = hasNeg ? ((s.h - 64) / 2) / max : (zeroY - 18) / max;
+  var labelEvery = Math.max(1, Math.ceil(values.length / Math.max(4, Math.floor(s.w / 52))));
+  ctx.strokeStyle = "rgba(56,189,248,.4)"; ctx.beginPath();
+  ctx.moveTo(pad, zeroY); ctx.lineTo(s.w - pad, zeroY); ctx.stroke();
+  values.forEach(function (v, i) {
+    var bh = Math.abs(v) * scale, x = pad + i * bw + 3;
+    ctx.fillStyle = v < 0 ? "#f87171" : (color || "#34d399");
+    ctx.fillRect(x, v < 0 ? zeroY : zeroY - bh, Math.max(4, bw - 6), Math.max(1, bh));
+    if (i % labelEvery === 0) {
+      ctx.fillStyle = "#9db8d2"; ctx.font = "11px system-ui"; ctx.textAlign = "center";
+      var lab = Array.from(String(labels[i]));
+      ctx.fillText(lab.slice(0, 10).join("") + (lab.length > 10 ? "…" : ""), x + bw / 2 - 3, s.h - 8);
+      ctx.fillStyle = "#e8f4ff";
+      ctx.fillText(fmt(v, Number.isInteger(v) ? 0 : 2), x + bw / 2 - 3, (v < 0 ? zeroY + bh + 14 : zeroY - bh - 5));
+    }
+  });
+}
+function drawDashChart() {
+  var r = state.results.m1;
+  var cv = document.getElementById("dashChart");
+  if (!cv) return;
+  if (!r) {
+    var cleared = setupCanvas(cv, 220);
+    if (cleared) { cleared.ctx.fillStyle = "#9db8d2"; cleared.ctx.font = "14px system-ui";
+      cleared.ctx.textAlign = "center"; cleared.ctx.fillText(UI[lang].unavailable, cleared.w / 2, cleared.h / 2); }
+    cv.setAttribute("aria-label", UI[lang].unavailable);
+    return;
+  }
+  var top = r.ranked.slice(0, 10);
+  barChart("dashChart", top.map(function (x) { return x.word; }),
+    top.map(function (x) { return x.count; }), "#38bdf8");
+  cv.setAttribute("aria-label", UI[lang].dashChart);
+}
+function bi(ar, en) { return lang === "ar" ? ar : en; }
+var RENDER = {
+  m1: function (r) {
+    var rows = [
+      [bi("رموز كلية (مع الترقيم)", "Total tokens (incl. punctuation)"), r.tokens],
+      [bi("رموز كلمات", "Word tokens"), r.wordTokens],
+      [bi("أنواع مميزة", "Distinct types"), r.types],
+      ["TTR = types/tokens", fmt(r.ttr)],
+      [bi("كلمات وحيدة الظهور (hapax)", "Hapax legomena"), r.hapax + " (" + fmt(r.hapaxRatio * 100, 1) + "%)"],
+      [bi("متوسط طول الرمز (حروف)", "Mean token length (chars)"), fmt(r.meanTokenLength, 3)],
+      [bi("جمل", "Sentences"), r.sentences],
+      [bi("ميل زيبف / R²", "Zipf slope / R²"),
+        r.zipf ? fmt(r.zipf.slope) + " / " + (r.zipf.r2 === null ? "—" : fmt(r.zipf.r2)) : bi("غير متاح (أنواع < 2)", "unavailable (types < 2)")]
+    ];
+    return tbl([bi("المقياس", "Metric"), bi("القيمة", "Value")], rows) +
+      "<p class=\"sub\" dir=\"auto\">" + bi("أول الرموز: ", "First tokens: ") +
+      esc(r.sampleTokens.join(" · ")) + "</p>" +
+      "<canvas class=\"chart\" id=\"m1_chart\" role=\"img\" aria-label=\"Zipf rank-frequency chart\"></canvas>" +
+      tbl([bi("الكلمة", "Word"), bi("التكرار", "Count")],
+        r.ranked.slice(0, 10).map(function (x) { return [esc(x.word), x.count]; }));
+  },
+  m2: function (r) {
+    var head = [bi("المستند", "Doc")].concat(r.docs.map(function (_, i) { return "D" + (i + 1); }));
+    var simRows = r.similarity.map(function (row, i) {
+      return ["D" + (i + 1)].concat(row.map(function (v) {
+        var a = Math.max(0, Math.min(1, v));
+        return "<span class=\"heat\" style=\"background:rgba(52,211,153," + (a * 0.32).toFixed(3) + ")\">" + fmt(v, 3) + "</span>";
+      }));
+    });
+    var topRows = r.topPerDoc.map(function (list, i) {
+      return ["D" + (i + 1) + " (" + r.docLengths[i] + " " + bi("كلمة", "words") + ")",
+        list.map(function (t) { return esc(t.term) + " " + fmt(t.weight, 3); }).join(" · ")];
+    });
+    return "<p class=\"sub\">" + bi("حجم المفردات: ", "Vocabulary size: ") + r.vocabSize +
+      " · " + bi("أعلى وزن: ", "top weight: ") + esc(r.topOverall.term) + " = " + fmt(r.topOverall.weight) + "</p>" +
+      tbl([bi("أهم المصطلحات لكل مستند", "Top terms per document"), "TF-IDF"], topRows) +
+      "<canvas class=\"chart\" id=\"m2_chart\" role=\"img\" aria-label=\"TF-IDF chart\"></canvas>" +
+      tbl(head, simRows);
+  },
+  m3: function (r) {
+    var rows = r.results.map(function (x) {
+      return ["#" + (x.doc + 1), fmt(x.score), x.length,
+        x.contributions.map(function (c) {
+          return esc(c.term) + ": tf=" + c.tf + ", idf=" + fmt(c.idf, 3) + ", +" + fmt(c.contribution, 3);
+        }).join("<br>") + "<br><span dir=\"auto\">" + esc(x.text) + "</span>"];
+    });
+    return "<p class=\"sub\">avgdl = " + fmt(r.avgdl, 2) + " · " +
+      bi("مصطلحات الاستعلام: ", "query terms: ") + esc(r.queryTerms.join(", ")) + "</p>" +
+      tbl([bi("المستند", "Doc"), "BM25", bi("الطول", "Length"), bi("المساهمات", "Contributions")], rows) +
+      "<canvas class=\"chart\" id=\"m3_chart\" role=\"img\" aria-label=\"BM25 scores chart\"></canvas>";
+  },
+  m4: function (r) {
+    return tbl([bi("المقياس", "Metric"), bi("القيمة", "Value")], [
+      [bi("رموز التدريب / المفردات", "Train tokens / vocabulary"), r.trainTokens + " / " + r.vocabSize],
+      [bi("رموز الاختبار / OOV", "Test tokens / OOV"), r.testTokens + " / " + r.oov + " (" + fmt(r.oovRate * 100, 1) + "%)"],
+      [bi("حيرة unigram", "Unigram perplexity"), fmt(r.unigramPerplexity, 3)],
+      [bi("حيرة bigram", "Bigram perplexity"), fmt(r.bigramPerplexity, 3)]
+    ]) + "<p class=\"sub\">" + bi("الكلمات التالية المرجحة بعد «", "Likely next words after “") +
+      esc(r.contextWord) + "»:</p>" +
+      tbl([bi("الكلمة", "Word"), "P(w|context)"],
+        r.nextWords.map(function (x) { return [esc(x.word), fmt(x.prob)]; })) +
+      "<canvas class=\"chart\" id=\"m4_chart\" role=\"img\" aria-label=\"Next word probabilities chart\"></canvas>";
+  },
+  m5: function (r) {
+    var post = r.labels.map(function (l) { return [esc(l), fmt(r.posterior[l])]; });
+    var confHead = [bi("فعلي \\ متوقع", "actual \\ predicted")].concat(r.labels.map(esc));
+    var conf = r.labels.map(function (a) {
+      return [esc(a)].concat(r.labels.map(function (p) { return r.confusion[a][p]; }));
+    });
+    return "<p class=\"sub\">" + bi("التصنيف المتوقع: ", "Predicted class: ") + "<strong>" +
+      esc(r.predicted) + "</strong> · " + bi("دقة ترك-واحد-خارجاً: ", "LOO accuracy: ") +
+      fmt(r.looAccuracy * 100, 1) + "% (" + r.looCorrect + "/" + r.trainDocs + ") · " +
+      bi("المفردات: ", "vocabulary: ") + r.vocabSize + "</p>" +
+      tbl([bi("الصنف", "Class"), bi("الاحتمال البعدي", "Posterior")], post) +
+      "<canvas class=\"chart\" id=\"m5_chart\" role=\"img\" aria-label=\"Posterior chart\"></canvas>" +
+      tbl(confHead, conf);
+  },
+  m6: function (r) {
+    var rows = r.perLine.map(function (x) {
+      return ["<span dir=\"auto\">" + esc(x.text) + "</span>", fmt(x.score, 2),
+        bi({ positive: "إيجابي", negative: "سلبي", neutral: "محايد" }[x.label], x.label),
+        x.hits.map(function (h) {
+          return esc(h.word) + " " + (h.applied >= 0 ? "+" : "") + fmt(h.applied, 2) +
+            (h.negated ? " (" + bi("منفي", "negated") + ")" : "") +
+            (h.factor !== 1 ? " ×" + h.factor : "");
+        }).join(" · ") || "—"];
+    });
+    return "<p class=\"sub\">" + bi("المتوسط: ", "Mean: ") + fmt(r.meanScore, 3) +
+      " · " + bi("المجموع: ", "total: ") + fmt(r.totalScore, 2) +
+      " · " + bi("حجم المعجم: ", "lexicon size: ") + r.lexiconSize + "</p>" +
+      tbl([bi("المراجعة", "Review"), bi("الدرجة", "Score"), bi("الوسم", "Label"), bi("المطابقات", "Hits")], rows) +
+      "<canvas class=\"chart\" id=\"m6_chart\" role=\"img\" aria-label=\"Sentiment scores chart\"></canvas>";
+  },
+  m7: function (r) {
+    var A = Array.from(r.a), B = Array.from(r.b);
+    var head = ["", "∅"].concat(B.map(esc));
+    var rows = r.dp.map(function (row, i) {
+      return [i === 0 ? "∅" : esc(A[i - 1])].concat(row.map(function (v) { return v; }));
+    });
+    var ops = r.ops.map(function (o) {
+      if (o.op === "keep") return esc(o.a);
+      if (o.op === "substitute") return esc(o.a) + "→" + esc(o.b);
+      if (o.op === "delete") return "−" + esc(o.a);
+      return "+" + esc(o.b);
+    }).join(" · ");
+    return "<p class=\"sub\">" + bi("المسافة: ", "Distance: ") + "<strong>" + r.distance +
+      "</strong> · " + bi("المحاذاة: ", "alignment: ") + "<span dir=\"auto\">" + ops + "</span></p>" +
+      tbl(head, rows) +
+      (r.candidates.length ? tbl([bi("مرشح تصحيح", "Correction candidate"), bi("المسافة", "Distance"), bi("التكرار المعلن", "Declared freq")],
+        r.candidates.map(function (c) { return [esc(c.word), c.distance, c.freq]; })) : "");
+  },
+  m8: function (r) {
+    var rows = r.ranked.map(function (x) {
+      return ["#" + (x.index + 1), fmt(x.score), "<span dir=\"auto\">" + esc(x.text) + "</span>"];
+    });
+    return "<p class=\"sub\">" + bi("تقارب: ", "Converged: ") +
+      (r.converged ? bi("نعم", "yes") : bi("لا (بلغ الحد)", "no (hit cap)")) +
+      " · " + bi("تكرارات: ", "iterations: ") + r.iterations + " · d=" + r.damping + "</p>" +
+      "<div class=\"limits\" style=\"border-color:var(--em)\"><strong>" + bi("الملخص الاستخراجي:", "Extractive summary:") +
+      "</strong> <span dir=\"auto\">" + esc(r.summary.map(function (s) { return s.text; }).join(". ")) + ".</span></div>" +
+      tbl([bi("الجملة", "Sentence"), "TextRank", bi("النص", "Text")], rows) +
+      "<canvas class=\"chart\" id=\"m8_chart\" role=\"img\" aria-label=\"TextRank scores chart\"></canvas>";
+  },
+  m9: function (r) {
+    return "<p class=\"sub\">" + bi("المفردات: ", "Vocabulary: ") + r.vocabSize +
+      " · " + bi("رموز: ", "tokens: ") + r.totalTokens +
+      " · " + bi("أزواج تجاور مرتبة: ", "ordered co-occurrence pairs: ") + r.totalPairs + "</p>" +
+      tbl([bi("جار «", "Neighbour of “") + esc(r.query) + "»", bi("جيب التمام", "Cosine")],
+        r.neighbours.map(function (x) { return [esc(x.word), fmt(x.cosine)]; })) +
+      "<canvas class=\"chart\" id=\"m9_chart\" role=\"img\" aria-label=\"PPMI PCA scatter chart\"></canvas>" +
+      "<p class=\"sub\">" + bi("إسقاط PCA (Jacobi) من مصفوفة PPMI نفسها (ليس تدريباً مسبقاً). تباين مفسر PC1/PC2: ",
+        "Jacobi PCA projection of the PPMI matrix itself (not pretrained). Explained variance PC1/PC2: ") +
+        fmt(r.pc1Explained * 100, 1) + "% / " + fmt(r.pc2Explained * 100, 1) + "%</p>" +
+      tbl([bi("الكلمة", "Word"), "PC1", "PC2"],
+        r.points.slice(0, 20).map(function (pt) { return [esc(pt.word), fmt(pt.x, 3), fmt(pt.y, 3)]; }));
+  },
+  m10: function (r) {
+    return "<p class=\"sub\">" + bi("صفوف صالحة: ", "Valid rows: ") + r.rows +
+      " · " + bi("متوسط tokens: ", "mean tokens: ") + fmt(r.meanTokens, 2) +
+      " · " + bi("متوسط score: ", "mean score: ") + fmt(r.meanScore) +
+      " · Pearson r = " + (r.correlation === null ? bi("غير متاح (تباين صفري)", "unavailable (zero variance)") : fmt(r.correlation)) +
+      " · min/max score = " + fmt(r.minScore, 2) + "/" + fmt(r.maxScore, 2) + "</p>" +
+      tbl([bi("الوسم", "Label"), bi("العدد", "Count"), bi("متوسط tokens", "Mean tokens"), bi("متوسط score", "Mean score")],
+        r.perLabel.slice(0, 50).map(function (g) { return [esc(g.label), g.count, fmt(g.meanTokens, 2), fmt(g.meanScore)]; })) +
+      (r.perLabel.length > 50 ? "<p class=\"sub\">" + bi("يُعرض أول 50 وسماً من ", "Showing first 50 of ") + r.perLabel.length + "</p>" : "") +
+      "<canvas class=\"chart\" id=\"m10_chart\" role=\"img\" aria-label=\"CSV per-label chart\"></canvas>";
+  }
+};
+var CHARTS = {
+  m1: function (r) {
+    var s = setupCanvas(document.getElementById("m1_chart"), 220);
+    if (!s || r.ranked.length < 2) return;
+    var ctx = s.ctx, pad = 40;
+    var maxX = Math.log(r.ranked.length), maxY = Math.log(r.ranked[0].count);
+    ctx.strokeStyle = "rgba(56,189,248,.4)";
+    ctx.strokeRect(pad, 14, s.w - pad * 2, s.h - 48);
+    ctx.fillStyle = "#34d399";
+    r.ranked.filter(function (_, i) { return i < 500 || i % Math.ceil(r.ranked.length / 500) === 0; }).forEach(function (x) { var i = r.ranked.indexOf(x);
+      var px = pad + (maxX === 0 ? 0 : Math.log(i + 1) / maxX) * (s.w - pad * 2);
+      var py = 14 + (1 - (maxY === 0 ? 0 : Math.log(x.count) / maxY)) * (s.h - 48);
+      ctx.beginPath(); ctx.arc(px, py, 3.5, 0, Math.PI * 2); ctx.fill();
+    });
+    if (r.zipf) {
+      ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 2; ctx.beginPath();
+      [0, maxX].forEach(function (lx, i) {
+        var ly = r.zipf.intercept + r.zipf.slope * lx;
+        var px = pad + (maxX === 0 ? 0 : lx / maxX) * (s.w - pad * 2);
+        var py = 14 + (1 - (maxY === 0 ? 0 : ly / maxY)) * (s.h - 48);
+        py = Math.max(8, Math.min(s.h - 30, py));
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#9db8d2"; ctx.font = "11px system-ui"; ctx.textAlign = "center";
+    ctx.fillText(bi("log الرتبة ←", "log rank →"), s.w / 2, s.h - 8);
+  },
+  m2: function (r) {
+    barChart("m2_chart", r.topPerDoc.map(function (l, i) { return "D" + (i + 1) + " " + (l[0] ? l[0].term : ""); }),
+      r.topPerDoc.map(function (l) { return l[0] ? l[0].weight : 0; }), "#a78bfa");
+  },
+  m3: function (r) {
+    barChart("m3_chart", r.results.map(function (x) { return "D" + (x.doc + 1); }),
+      r.results.map(function (x) { return x.score; }), "#34d399");
+  },
+  m4: function (r) {
+    barChart("m4_chart", r.nextWords.map(function (x) { return x.word; }),
+      r.nextWords.map(function (x) { return x.prob; }), "#38bdf8");
+  },
+  m5: function (r) {
+    barChart("m5_chart", r.labels, r.labels.map(function (l) { return r.posterior[l]; }), "#a78bfa");
+  },
+  m6: function (r) {
+    barChart("m6_chart", r.perLine.map(function (_, i) { return "R" + (i + 1); }),
+      r.perLine.map(function (x) { return x.score; }), "#34d399");
+  },
+  m8: function (r) {
+    barChart("m8_chart", r.scores.map(function (_, i) { return "S" + (i + 1); }), r.scores, "#38bdf8");
+  },
+  m9: function (r) {
+    var s = setupCanvas(document.getElementById("m9_chart"), 220);
+    if (!s) return;
+    var ctx = s.ctx, pad = 44;
+    var xs = r.points.map(function (p) { return p.x; }), ys = r.points.map(function (p) { return p.y; });
+    var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
+    var minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+    if (maxX === minX) { maxX += 1; minX -= 1; }
+    if (maxY === minY) { maxY += 1; minY -= 1; }
+    ctx.strokeStyle = "rgba(56,189,248,.4)";
+    ctx.strokeRect(pad, 14, s.w - pad * 2, s.h - 48);
+    r.points.forEach(function (p) {
+      var px = pad + (p.x - minX) / (maxX - minX) * (s.w - pad * 2);
+      var py = 14 + (1 - (p.y - minY) / (maxY - minY)) * (s.h - 48);
+      ctx.fillStyle = p.word === r.query ? "#ef4444" : "#34d399";
+      ctx.beginPath(); ctx.arc(px, py, p.word === r.query ? 6 : 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#e8f4ff"; ctx.font = "11px system-ui"; ctx.textAlign = "center";
+      ctx.fillText(p.word, px, py - 9);
+    });
+    ctx.fillStyle = "#9db8d2";
+    ctx.fillText("PC1 →", s.w / 2, s.h - 8);
+  },
+  m10: function (r) {
+    barChart("m10_chart", r.perLabel.slice(0, 30).map(function (g) { return g.label; }),
+      r.perLabel.slice(0, 30).map(function (g) { return g.meanScore; }), "#a78bfa");
+  }
+};
+/* export with provenance + formula-injection guard */
+function exportPayload() {
+  flushCompute();
+  collectValues();
+  return { lab: "LAB 88 — Natural Language Processing & Language AI Engineering Lab",
+    developer: "المطور مرتضى / Developer Mortada",
+    exportedAt: new Date().toISOString(),
+    provenance: "Computed live in the browser from the current inputs; default samples are labelled synthetic. No LLM is run by this lab.",
+    kpis: kpiValues().map(function (k) {
+      return { label: k.label, value: k.value, display: k.display, definition: k.def };
+    }),
+    errors: state.errors, inputs: state.values };
+}
+function download(name, text, type) {
+  var blob = new Blob([text], { type: type });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  if (a.remove) a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+}
+function doExport(kind) {
+  var p = exportPayload();
+  if (kind === "json") {
+    download("lab88-results.json", JSON.stringify(p, null, 2), "application/json");
+  } else {
+    var lines = [["kpi", "value", "display", "definition"].map(F.csvCell).join(",")];
+    p.kpis.forEach(function (k) {
+      lines.push([k.label, k.value === null ? "" : k.value, k.display, k.definition].map(F.csvCell).join(","));
+    });
+    lines.push(["provenance", "", p.exportedAt, p.provenance + " " + p.developer].map(F.csvCell).join(","));
+    Object.keys(p.errors).forEach(function (mod) {
+      lines.push(["error:" + mod, "", "unavailable", p.errors[mod]].map(F.csvCell).join(","));
+    });
+    download("lab88-results.csv", lines.join("\n"), "text/csv");
+  }
+  addLog(UI[lang].exported + " (" + kind.toUpperCase() + ")");
+}
+/* ---------- Sabouna AI assistant ---------- */
+var chatHistory = [], chatSending = false, CHAT_TIMEOUT_MS = 20000;
+var CHAT_UI = {
+  ar: { title: "صابونة AI", send: "إرسال", placeholder: "اسأل صابونة عن المختبر أو أي سؤال…",
+    thinking: "صابونة تفكر…",
+    chips: ["ما هذا المختبر؟", "ما مؤشرات لوحة التحكم؟", "اشرح BM25", "ما حيرة bigram الحالية؟", "كيف أستخدم المختبر؟"],
+    welcome: "هلا! أنا صابونة AI. اسألني عن وحدات المختبر ومؤشراته الحية، أو أي سؤال عام.",
+    unavailable: "عذراً، خدمة صابونة غير متاحة حالياً — جرّب بعد قليل. أسئلة المختبر أجيب عنها محلياً فوراً.",
+    serverError: "ردّ خادم صابونة بخطأ، فلا أستطيع إكمال هذا السؤال العام الآن. أسئلة المختبر تعمل محلياً.",
+    timeout: "انتهت مهلة انتظار رد صابونة. جرّب مرة أخرى بعد قليل.",
+    empty: "وصل رد فارغ من صابونة، فلا أعرض شيئاً ملفقاً. جرّب إعادة السؤال." },
+  en: { title: "Sabouna AI", send: "Send", placeholder: "Ask Sabouna about the lab or anything…",
+    thinking: "Sabouna is thinking…",
+    chips: ["What is this lab?", "What are the dashboard KPIs?", "Explain BM25", "What is the current bigram perplexity?", "How do I use this lab?"],
+    welcome: "Hi! I am Sabouna AI. Ask me about the lab modules and live KPIs, or any general question.",
+    unavailable: "Sorry, the Sabouna service is unavailable right now — try again shortly. Lab questions are answered locally at once.",
+    serverError: "The Sabouna server returned an error, so I cannot complete this general question now. Lab questions work locally.",
+    timeout: "Timed out waiting for Sabouna's reply. Please try again shortly.",
+    empty: "Sabouna returned an empty reply, so I will not invent one. Please ask again." }
+};
+function qLang(q) { return /[\u0600-\u06FF]/.test(q) ? "ar" : "en"; }
+function liveKpiText(l) {
+  var saved = lang; lang = l;
+  var txt = kpiValues().map(function (k) { return "• " + k.label + ": " + k.display; }).join("\n");
+  lang = saved;
+  return txt;
+}
+var MODULE_INFO = {
+  m1: { keys: [/zipf|زيبف/i, /tokeniz|تقطيع/i, /\bttr\b/i],
+    ar: function (r) { return "الوحدة 1 تقطّع النص بيونيكود وتحسب الأنواع وTTR والكلمات وحيدة الظهور وميل زيبف بانحدار log-log. حالياً: " + r.wordTokens + " رمز كلمة، " + r.types + " نوعاً، TTR=" + fmt(r.ttr, 3) + (r.zipf ? "، ميل زيبف=" + fmt(r.zipf.slope, 3) : "") + ". النص الافتراضي عيّنة اصطناعية موسومة."; },
+    en: function (r) { return "Module 1 tokenizes with Unicode rules and computes types, TTR, hapax and the Zipf slope by log-log regression. Now: " + r.wordTokens + " word tokens, " + r.types + " types, TTR=" + fmt(r.ttr, 3) + (r.zipf ? ", Zipf slope=" + fmt(r.zipf.slope, 3) : "") + ". The default text is a labelled synthetic sample."; } },
+  m2: { keys: [/tf-?idf/i],
+    ar: function (r) { return "الوحدة 2 تحسب TF-IDF بالصيغة المعلنة tf=count/length وidf=ln((1+N)/(1+df))+1، وتشابه جيب التمام بين المستندات. أعلى وزن حالياً: " + r.topOverall.term + " = " + fmt(r.topOverall.weight, 4) + " في المستند " + (r.topOverall.doc + 1) + "."; },
+    en: function (r) { return "Module 2 computes TF-IDF with the declared tf=count/length and idf=ln((1+N)/(1+df))+1, plus cosine similarity between documents. Top weight now: " + r.topOverall.term + " = " + fmt(r.topOverall.weight, 4) + " in document " + (r.topOverall.doc + 1) + "."; } },
+  m3: { keys: [/bm25/i],
+    ar: function (r) { return "الوحدة 3 ترتّب المستندات بـBM25 مع مساهمة كل مصطلح ظاهرة. أفضل مستند حالياً #" + (r.results[0].doc + 1) + " بدرجة " + fmt(r.topScore, 4) + " لمصطلحات: " + r.queryTerms.join(", ") + "."; },
+    en: function (r) { return "Module 3 ranks documents with BM25 and shows each term's contribution. Best document now is #" + (r.results[0].doc + 1) + " with score " + fmt(r.topScore, 4) + " for terms: " + r.queryTerms.join(", ") + "."; } },
+  m4: { keys: [/n-?gram|bigram|unigram/i, /perplexity|حيرة/i],
+    ar: function (r) { return "الوحدة 4 نموذج bigram بتنعيم add-k — ليس نموذجاً لغوياً كبيراً. حيرة bigram الحالية على نص الاختبار = " + fmt(r.bigramPerplexity, 3) + " (unigram=" + fmt(r.unigramPerplexity, 3) + ")، وكلمات OOV: " + r.oov + "/" + r.testTokens + "."; },
+    en: function (r) { return "Module 4 is a bigram model with add-k smoothing — not a large language model. Current bigram perplexity on the test text = " + fmt(r.bigramPerplexity, 3) + " (unigram=" + fmt(r.unigramPerplexity, 3) + "), OOV words: " + r.oov + "/" + r.testTokens + "."; } },
+  m5: { keys: [/naive bayes|بايز/i, /loo|ترك-واحد/i],
+    ar: function (r) { return "الوحدة 5 بايز ساذج متعدد الحدود بتنعيم لابلاس. التصنيف المتوقع للنص الحالي: " + r.predicted + "، ودقة ترك-واحد-خارجاً = " + fmt(r.looAccuracy * 100, 1) + "% على " + r.trainDocs + " سطراً اصطناعياً موسوماً افتراضياً."; },
+    en: function (r) { return "Module 5 is multinomial Naive Bayes with Laplace smoothing. Predicted class for the current text: " + r.predicted + ", leave-one-out accuracy = " + fmt(r.looAccuracy * 100, 1) + "% on " + r.trainDocs + " lines (labelled synthetic by default)."; } },
+  m6: { keys: [/sentiment|مشاعر/i],
+    ar: function (r) { return "الوحدة 6 مشاعر معجمية بمعجم صغير معلن ونافذة نفي — لا تفهم السخرية أو السياق. متوسط الدرجة الحالي = " + fmt(r.meanScore, 3) + " (" + r.positive + " إيجابي، " + r.negative + " سلبي، " + r.neutral + " محايد)."; },
+    en: function (r) { return "Module 6 is lexicon sentiment with a small declared lexicon and negation window — it does not understand sarcasm or context. Current mean score = " + fmt(r.meanScore, 3) + " (" + r.positive + " positive, " + r.negative + " negative, " + r.neutral + " neutral)."; } },
+  m7: { keys: [/levenshtein|ليفنشتاين/i, /edit distance|مسافة التحرير/i],
+    ar: function (r) { return "الوحدة 7 مسافة ليفنشتاين بجدول DP كامل ومحاذاة. المسافة الحالية بين «" + r.a + "» و«" + r.b + "» = " + r.distance + (r.candidates.length ? "، وأقرب مرشح تصحيح: " + r.candidates[0].word : "") + "."; },
+    en: function (r) { return "Module 7 is Levenshtein distance with the full DP table and alignment. Current distance between “" + r.a + "” and “" + r.b + "” = " + r.distance + (r.candidates.length ? ", nearest correction candidate: " + r.candidates[0].word : "") + "."; } },
+  m8: { keys: [/textrank/i, /(?:ال)?تلخيص (?:ال)?استخراجي|extractive summar/i],
+    ar: function (r) { return "الوحدة 8 تلخيص استخراجي TextRank (PageRank بـd=0.85) يختار جملاً موجودة ولا يولّد نصاً. أعلى درجة حالياً = " + fmt(r.topScore, 4) + " للجملة " + (r.ranked[0].index + 1) + "، وتقارب بعد " + r.iterations + " تكراراً."; },
+    en: function (r) { return "Module 8 is extractive TextRank summarization (PageRank, d=0.85): it selects existing sentences and generates nothing. Top score now = " + fmt(r.topScore, 4) + " for sentence " + (r.ranked[0].index + 1) + ", converged after " + r.iterations + " iterations."; } },
+  m9: { keys: [/ppmi/i, /تضمينات.*(مختبر|مدونة)|embeddings.*(lab|corpus)/i],
+    ar: function (r) { return "الوحدة 9 تضمينات PPMI مبنية من مدونتك الصغيرة فقط — ليست مدربة مسبقاً. أقرب جار لـ«" + r.query + "» حالياً: " + r.nearestWord + " بجيب تمام " + fmt(r.nearestCosine, 4) + "، مع إسقاط PCA."; },
+    en: function (r) { return "Module 9 builds PPMI embeddings from your small corpus only — not pretrained. Nearest neighbour of “" + r.query + "” now: " + r.nearestWord + " with cosine " + fmt(r.nearestCosine, 4) + ", plus a PCA projection."; } },
+  m10: { keys: [/csv/i],
+    ar: function (r) { return "الوحدة 10 تحليل CSV صارم بالمخطط label,tokens,score؛ الصفوف الفاسدة تُرفض برقم السطر. حالياً " + r.rows + " صفاً صالحاً، متوسط score=" + fmt(r.meanScore, 4) + "، والعيّنة الافتراضية اصطناعية موسومة."; },
+    en: function (r) { return "Module 10 is strict CSV analysis with schema label,tokens,score; malformed rows are rejected with line numbers. Now " + r.rows + " valid rows, mean score=" + fmt(r.meanScore, 4) + ", and the default sample is labelled synthetic."; } }
+};
+function localAnswer(q) {
+  flushCompute();
+  var text = String(q || "").trim();
+  if (!text) return null;
+  var l = qLang(text), ar = l === "ar";
+  if (/(منو انت|من أنت|اسمك|من هو مطورك|من مطورك|من أنشأك|من صنعك|من طورك|من هو المطور|من صنع هذا المختبر|من مطور هذا المختبر|who are you|your name|who (made|created|built|developed) (you|this lab)|who is the developer)/i.test(text))
+    return ar ? "أنا صابونة AI، مساعدة هذا المختبر، طوّرني المطور مرتضى / Developer Mortada. أجيب عن وحدات المختبر ومؤشراته الحية محلياً، والأسئلة العامة أرسلها لخدمة صابونة."
+              : "I am Sabouna AI, this lab's assistant, developed by المطور مرتضى / Developer Mortada. I answer lab and live-KPI questions locally, and send general questions to the Sabouna service.";
+  var explainIntent = /(اشرح|ما هو|ما هي|شنو|كيف|شلون|explain|what is|what are|how does|how do|قيمة|value|current|الحالية|الحالي|right now|top document|query terms)/i.test(text);
+  var generalTheory = /(in depth|large-scale|in general|theory|in python|حزن|شعر عربي|بشكل عام|نظري)/i.test(text) &&
+    !/(lab|module|مختبر|وحدة|dashboard|لوحة|current value|قيمة حالية)/i.test(text);
+  if (generalTheory) return null;
+  var ids = Object.keys(MODULE_INFO);
+  for (var i = 0; i < ids.length; i++) {
+    var info = MODULE_INFO[ids[i]];
+    var hit = info.keys.some(function (re) { return re.test(text); });
+    /* CSV is a common general word: require lab intent for it */
+    if (ids[i] === "m10" && hit && !/(وحدة|module|lab|مختبر|متوسط|mean score|strict|صارم|label,tokens,score)/i.test(text))
+      hit = false;
+    /* a long general question that merely mentions a module word goes to
+       the service, unless it asks about this lab / current values */
+    if (hit && text.length > 90 &&
+        !/(lab|module|مختبر|وحدة|الحالي|الحالية|dashboard|لوحة|right now|top document|query terms)/i.test(text))
+      hit = false;
+    if (hit && (explainIntent || text.length < 60)) {
+      var r = state.results[ids[i]];
+      if (!r) return ar ? "هذه الوحدة فيها خطأ إدخال حالياً، فلا أعرض قيمة قديمة. صحّح مدخلاتها وأعد السؤال."
+                        : "That module currently has an input error, so I will not show a stale value. Fix its inputs and ask again.";
+      return info[l](r);
+    }
+  }
+  if (/(لوحة التحكم|المؤشرات|dashboard|\bkpis?\b)/i.test(text))
+    return (ar ? "مؤشرات لوحة التحكم الحية الآن (من مدخلاتك الحالية، والافتراضية اصطناعية موسومة):\n"
+               : "Live dashboard KPIs now (from your current inputs; defaults are labelled synthetic):\n") + liveKpiText(l);
+  if (/(كيف أستخدم|شلون أستخدم|طريقة الاستخدام|how (do i|to) use|usage)/i.test(text))
+    return ar ? "عدّل أي نص أو رقم في الوحدات العشر وستتحدث النتائج والمؤشرات فوراً. ابدأ بالوحدة 1 بنصك، جرّب استعلام BM25 في 3، غيّر k في 4 وراقب الحيرة، ثم صدّر النتائج JSON/CSV من اللوحة."
+              : "Edit any text or number in the ten modules and results and KPIs update immediately. Start with your text in module 1, try a BM25 query in 3, change k in 4 and watch perplexity, then export JSON/CSV from the dashboard.";
+  if (/(ما هذا المختبر|شنو هذا|عن المختبر|what is this lab|about this lab|what is this)/i.test(text))
+    return ar ? "هذا LAB 88 من MURTAZA ENGINEERING & TECHNOLOGY LABS: عشر وحدات معالجة لغة طبيعية كلاسيكية تُحسب فعلياً في متصفحك على نصوص قابلة للتحرير — تقطيع وزيبف وTF-IDF وBM25 وn-gram وبايز ومشاعر ومسافة تحرير وTextRank وPPMI وCSV صارم. بصراحة: لا يشغّل نموذجاً لغوياً كبيراً، والعينات الافتراضية اصطناعية موسومة. المطور مرتضى / Developer Mortada."
+              : "This is LAB 88 from MURTAZA ENGINEERING & TECHNOLOGY LABS: ten classical NLP modules computed live in your browser on editable texts — tokenization/Zipf, TF-IDF, BM25, n-grams, Naive Bayes, sentiment, edit distance, TextRank, PPMI and strict CSV. Honestly: it does not run a large language model, and default samples are labelled synthetic. المطور مرتضى / Developer Mortada.";
+  if (/^(هلا|مرحبا|السلام عليكم|hi|hello|hey|صباح الخير|مساء الخير)[\s،,.!؟?]*$/i.test(text) ||
+      /^(هلا|مرحبا|hi|hello|hey)[\s،,.]*(كيف حالك|شلونك|how are you)[\s؟?]*$/i.test(text))
+    return ar ? "هلا بيك! أنا صابونة AI، بخير وجاهزة. اسألني عن وحدات المختبر أو مؤشراته الحية."
+              : "Hello! I am Sabouna AI, doing well and ready. Ask me about the lab modules or live KPIs.";
+  return null;
+}
+function addMsg(text, cls) {
+  var log = document.getElementById("chatLog");
+  var div = document.createElement("div");
+  div.className = "msg " + cls;
+  div.textContent = text;
+  log.appendChild(div);
+  while (log.children.length > 60) log.removeChild(log.children[0]);
+  log.scrollTop = log.scrollHeight;
+  return div;
+}
+function pushHistory(role, content) {
+  chatHistory.push({ role: role, content: content });
+  if (chatHistory.length > 10) chatHistory = chatHistory.slice(-10);
+}
+function sendChat() {
+  var input = document.getElementById("chatInput");
+  var q = input.value.trim();
+  if (!q) return;
+  var l = qLang(q);
+  var local = localAnswer(q);
+  if (!local && chatSending) {
+    addMsg(l === "ar" ? "صابونة مشغولة بسؤال عام سابق — انتظر ردها أو اسأل عن المختبر محلياً."
+                      : "Sabouna is busy with a previous general question — wait for its reply or ask a local lab question.", "bot");
+    return;
+  }
+  input.value = "";
+  addMsg(q, "user");
+  pushHistory("user", q);
+  if (local) { addMsg(local, "bot"); pushHistory("assistant", local); return; }
+  chatSending = true;
+  var sendBtn = document.getElementById("chatSend");
+  sendBtn.disabled = true;
+  var think = addMsg(CHAT_UI[l].thinking, "bot think");
+  var controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var timedOut = false;
+  var timer = setTimeout(function () {
+    timedOut = true;
+    if (controller) controller.abort();
+  }, CHAT_TIMEOUT_MS);
+  fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: q,
+      project: "LAB 88 Natural Language Processing & Language AI Engineering Lab",
+      lang: l, history: chatHistory.slice(-10) }),
+    signal: controller ? controller.signal : undefined
+  }).then(function (res) {
+    return res.json().then(function (data) { return { ok: res.ok, data: data }; },
+      function () {
+        if (timedOut) throw new Error("timeout");
+        return { ok: res.ok, data: null };
+      });
+  }).then(function (out) {
+    clearTimeout(timer);
+    var reply;
+    if (!out.ok) reply = CHAT_UI[l].serverError;
+    else if (out.data && typeof out.data.reply === "string" && out.data.reply.trim())
+      reply = out.data.reply;
+    else if (out.data && out.data.error) reply = CHAT_UI[l].serverError;
+    else reply = CHAT_UI[l].empty;
+    think.textContent = reply;
+    think.className = "msg bot";
+    pushHistory("assistant", reply);
+  }).catch(function () {
+    clearTimeout(timer);
+    var reply = timedOut ? CHAT_UI[l].timeout : CHAT_UI[l].unavailable;
+    think.textContent = reply;
+    think.className = "msg bot";
+    pushHistory("assistant", reply);
+  }).then(function () {
+    chatSending = false;
+    sendBtn.disabled = false;
+  });
+}
+function renderChatUi() {
+  var u = CHAT_UI[lang];
+  document.getElementById("chatTitle").textContent = u.title;
+  document.getElementById("chatSend").textContent = u.send;
+  document.getElementById("chatInput").placeholder = u.placeholder;
+  document.getElementById("chatChips").innerHTML = "";
+  u.chips.forEach(function (c) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = c;
+    b.addEventListener("click", function () {
+      document.getElementById("chatInput").value = c;
+      sendChat();
+    });
+    document.getElementById("chatChips").appendChild(b);
+  });
+}
+/* ---------- animation v2: living hero word-network + background ---------- */
+var reducedMotion = typeof matchMedia !== "undefined" &&
+  matchMedia("(prefers-reduced-motion: reduce)").matches;
+var pointer = { x: 0.5, y: 0.5 };
+function initAnimation() {
+  var hero = document.getElementById("heroCanvas");
+  var bg = document.getElementById("bgCanvas");
+  var words = ["token", "معنى", "TF-IDF", "BM25", "نص", "PPMI", "bigram", "لغة",
+    "TextRank", "مفردات", "Bayes", "سياق", "Zipf", "جملة", "vector", "حيرة"];
+  var nodes = words.map(function (w, i) {
+    return { w: w, a: (i / words.length) * Math.PI * 2, r: 0.32 + (i % 3) * 0.11,
+      sp: 0.12 + (i % 5) * 0.03, hue: ["#34d399", "#38bdf8", "#a78bfa"][i % 3] };
+  });
+  var parts = [];
+  for (var i = 0; i < 54; i++) parts.push({
+    x: Math.random(), y: Math.random(), vx: (Math.random() - 0.5) * 0.0006,
+    vy: (Math.random() - 0.5) * 0.0006, r: 1 + Math.random() * 2,
+    c: ["52,211,153", "56,189,248", "167,139,250"][i % 3] });
+  function drawHero(t) {
+    var heroH = hero.clientHeight || 280;
+    var dprH = Math.min(window.devicePixelRatio || 1, 1.5);
+    var heroW = hero.clientWidth || 800;
+    if (hero.width !== Math.round(heroW * dprH) || hero.height !== Math.round(heroH * dprH)) {
+      hero.width = Math.round(heroW * dprH); hero.height = Math.round(heroH * dprH);
+    }
+    var hctx = hero.getContext("2d"); hctx.setTransform(dprH, 0, 0, dprH, 0, 0);
+    var s = { ctx: hctx, w: heroW, h: heroH };
+    if (!s) return;
+    var ctx = s.ctx, cx = s.w / 2, cy = s.h / 2;
+    var R = Math.min(s.w * 0.30, s.h * 0.62);
+    [0.45, 0.68, 0.92].forEach(function (f, ri) {
+      ctx.strokeStyle = "rgba(56,189,248," + (0.32 - ri * 0.07) + ")";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, R * f * 1.55, R * f * 0.72, -0.18, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    var pos = nodes.map(function (nd) {
+      var a = nd.a + t * 0.00012 * nd.sp * 8;
+      return { x: cx + Math.cos(a) * R * nd.r * 2.55, y: cy + Math.sin(a) * R * nd.r * 1.25,
+        w: nd.w, c: nd.hue };
+    });
+    ctx.lineWidth = 1;
+    pos.forEach(function (p, i) {
+      pos.forEach(function (q, j) {
+        if (j <= i) return;
+        var d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < R * 0.95) {
+          ctx.strokeStyle = "rgba(56,189,248," + (0.30 * (1 - d / (R * 0.95))).toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        }
+      });
+    });
+    var pulse = 1 + 0.10 * Math.sin(t * 0.003);
+    var grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 46 * pulse);
+    grad.addColorStop(0, "rgba(167,243,208,.95)");
+    grad.addColorStop(0.45, "rgba(56,189,248,.75)");
+    grad.addColorStop(1, "rgba(167,139,250,0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.arc(cx, cy, 46 * pulse, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#e8f4ff"; ctx.font = "900 15px system-ui"; ctx.textAlign = "center";
+    ctx.fillText("NLP", cx, cy + 5);
+    pos.forEach(function (p) {
+      ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(232,244,255,.92)"; ctx.font = "600 12px system-ui";
+      ctx.fillText(p.w, p.x, p.y - 10);
+    });
+  }
+  function drawBg() {
+    if (!bg || !bg.getContext) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var w = window.innerWidth || 800, h = window.innerHeight || 600;
+    if (bg.width !== Math.round(w * dpr)) { bg.width = Math.round(w * dpr); bg.height = Math.round(h * dpr); }
+    var ctx = bg.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    parts.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > 1) p.vx *= -1;
+      if (p.y < 0 || p.y > 1) p.vy *= -1;
+      var dx = p.x - pointer.x, dy = p.y - pointer.y;
+      var d2 = dx * dx + dy * dy;
+      if (d2 < 0.012 && d2 > 0) { p.x += dx * 0.004; p.y += dy * 0.004; }
+      ctx.fillStyle = "rgba(" + p.c + ",.75)";
+      ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+  document.addEventListener("pointermove", function (e) { moveEyes(e.clientX, e.clientY); }, { passive: true });
+  document.addEventListener("touchmove", function (e) {
+    if (e.touches && e.touches[0]) moveEyes(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  if (reducedMotion) { drawHero(0); return; }
+  var running = true, heroVisible = true;
+  if (typeof IntersectionObserver !== "undefined" && hero) {
+    new IntersectionObserver(function (entries) {
+      heroVisible = entries[0].isIntersecting;
+      if (heroVisible && !running && !document.hidden) { running = true; requestAnimationFrame(frame); }
+    }).observe(hero);
+  }
+  function frame(t) {
+    if (!running || !heroVisible) { running = false; return; }
+    drawHero(t || 0);
+    drawBg();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { running = false; }
+    else if (!running) { running = true; requestAnimationFrame(frame); }
+  });
+  /* cursor glow + scroll progress + tilt/magnetic (fine pointer only) */
+  var glow = document.getElementById("mzGlow");
+  var fine = typeof matchMedia !== "undefined" && matchMedia("(pointer: fine)").matches;
+  document.addEventListener("pointermove", function (e) {
+    pointer.x = e.clientX / (window.innerWidth || 1);
+    pointer.y = e.clientY / (window.innerHeight || 1);
+    if (glow && fine) { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; }
+    moveEyes(e.clientX, e.clientY);
+  }, { passive: true });
+  document.addEventListener("touchmove", function (e) {
+    if (e.touches && e.touches[0]) moveEyes(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  window.addEventListener("scroll", function () {
+    var bar = document.getElementById("mzScroll");
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+  }, { passive: true });
+  if (fine) {
+    document.addEventListener("pointermove", function (e) {
+      var card = e.target && e.target.closest ? e.target.closest(".card,.kpi") : null;
+      if (card && card.getBoundingClientRect) {
+        var r = card.getBoundingClientRect();
+        if (r.width <= 560) {
+          var rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
+          var ry = ((e.clientX - r.left) / r.width - 0.5) * 5;
+          card.style.transform = "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+        }
+      }
+    }, { passive: true });
+    document.addEventListener("pointerout", function (e) {
+      var card = e.target && e.target.closest ? e.target.closest(".card,.kpi") : null;
+      if (card) card.style.transform = "";
+    }, { passive: true });
+  }
+}
+function moveEyes(x, y) {
+  var btn = document.getElementById("sabounaBtn");
+  if (!btn || !btn.getBoundingClientRect) return;
+  var r = btn.getBoundingClientRect();
+  var dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
+  var d = Math.hypot(dx, dy) || 1, m = Math.min(4, d / 40);
+  var pupils = btn.querySelectorAll ? btn.querySelectorAll(".pupil") : [];
+  pupils.forEach(function (p) {
+    p.style.transform = "translate(" + (dx / d * m).toFixed(1) + "px," + (dy / d * m).toFixed(1) + "px)";
+  });
+}
+/* ---------- init ---------- */
+function init() {
+  renderStatic();
+  renderChatUi();
+  addMsg(CHAT_UI[lang].welcome, "bot");
+  computeAll(false);
+  addLog(UI[lang].opened);
+  document.getElementById("langBtn").addEventListener("click", function () {
+    collectValues();
+    lang = lang === "ar" ? "en" : "ar";
+    renderStatic();
+    renderChatUi();
+    computeAll(false);
+    addLog(UI[lang].langSwitched);
+  });
+  document.getElementById("exportJson").addEventListener("click", function () { doExport("json"); });
+  document.getElementById("exportCsv").addEventListener("click", function () { doExport("csv"); });
+  var panel = document.getElementById("sabounaPanel");
+  var btn = document.getElementById("sabounaBtn");
+  btn.addEventListener("click", function () {
+    var open = panel.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) document.getElementById("chatInput").focus();
+  });
+  document.getElementById("chatClose").addEventListener("click", function () {
+    panel.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+    btn.focus();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && panel.classList.contains("open")) {
+      panel.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+      btn.focus();
+    }
+  });
+  document.getElementById("chatSend").addEventListener("click", sendChat);
+  document.getElementById("chatInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") sendChat();
+  });
+  initAnimation();
+}
+init();
+</script>
+</body>
+</html>

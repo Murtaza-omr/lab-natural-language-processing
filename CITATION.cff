@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite it as below."
+title: "LAB 88 — Natural Language Processing & Language AI Engineering Lab"
+abstract: "Bilingual interactive lab: Unicode tokenization and Zipf regression, TF-IDF with a declared smoothed idf, BM25 retrieval with per-term contributions, add-k n-gram language model perplexity, multinomial Naive Bayes with leave-one-out accuracy, declared-lexicon sentiment with negation, Levenshtein edit distance with alignment, TextRank extractive summarization, corpus-built PPMI embeddings with PCA projection, and strict CSV text-dataset analysis. Default texts are labelled synthetic samples; no large language model is run and no pretrained embeddings are used."
+authors:
+  - name: "Developer Mortada (المطور مرتضى)"
+    alias: "MURTAZA"
+version: "1.0.0"
+date-released: "2027-01-01"
+url: "https://murtaza-omr.github.io/lab-natural-language-processing/"
+license: MIT
+keywords:
+  - natural-language-processing
+  - tokenization
+  - zipf
+  - tf-idf
+  - bm25
+  - n-gram
+  - perplexity
+  - naive-bayes
+  - sentiment-analysis
+  - levenshtein
+  - textrank
+  - ppmi
+  - word-embeddings
