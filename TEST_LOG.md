@@ -17,7 +17,7 @@ python3 tests/expected_values.py      # independent oracle, prints defaults
 
 Results:
 
-- `tests/test_lab88.js`: **122 passed, 0 failed**. Covers all ten modules
+- `tests/test_lab88.js`: **123 passed, 0 failed**. Covers all ten modules
   against independently computed Python values, validation/range errors,
   strict CSV (quoted fields, `__proto__`/`constructor` labels, duplicate
   header, malformed rows with line numbers, row cap, huge numbers, blank
@@ -67,7 +67,7 @@ parent agent after the 20-agent test.
 ## 20-agent test — fixes applied and rechecked (2027-01-01)
 
 The 20 test agents found real issues; the confirmed ones were fixed and the
-affected areas rechecked with the updated suites above (122 logic + 61 DOM):
+affected areas rechecked with the updated suites above (123 logic + 61 DOM):
 sentiment prototype/NaN (`constructor`), Arabic negation forms and
 postposed intensifiers with normalization, strict lexicon parsing, reserved
 `<unk>` n-gram normalization, Jacobi PCA (replacing non-converged power
