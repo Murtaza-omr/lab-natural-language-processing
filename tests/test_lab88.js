@@ -215,6 +215,7 @@ r = F.calcNgram("a b a b", "zz yy", 0.1, "zz");
 ok("ngram OOV context maps UNK", r.contextWord === "<unk>" && isFinite(r.bigramPerplexity));
 throws("csv junk after quote", () => F.calcCsv('label,tokens,score\n"tech"x,1,0.5'), "CSV_QUOTE_LINE_2");
 throws("csv stray CR", () => F.calcCsv("label,tokens,score\nte\rch,1,0.5"), "CSV_CR_LINE_2");
+throws("csv final empty quoted row strict", () => F.calcCsv('label,tokens,score\ntech,1,2\n""'), "CSV_FIELDS_LINE_3");
 ok("csvCell formula-like negative guarded", F.csvCell("-2+3") === "'-2+3" && F.csvCell(" -2+3") === "' -2+3");
 r = F.calcPpmi("model model model model", 2, "model");
 ok("ppmi no neighbour is null", r.nearestCosine === null && r.nearestWord === "");

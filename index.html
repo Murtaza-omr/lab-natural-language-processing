@@ -595,7 +595,7 @@ function calcTextRank(text, topN) {
     iterations: iterations, converged: converged, damping: d,
     topScore: order[0].score, similarity: sim };
 }
-/* 9 — PPMI embeddings from co-occurrence + PCA projection (power iteration) */
+/* 9 — PPMI embeddings from co-occurrence + PCA projection (Jacobi) */
 function calcPpmi(corpusText, windowSize, queryWord) {
   checkRange(windowSize, 1, 10, "WINDOW_RANGE");
   if (Math.floor(windowSize) !== windowSize) fail("WINDOW_RANGE");
@@ -709,12 +709,12 @@ function calcPpmi(corpusText, windowSize, queryWord) {
 function parseCsvStrict(text) {
   if (typeof text !== "string" || text.trim() === "") fail("CSV_EMPTY");
   if (text.length > 500000) fail("CSV_TOO_BIG");
-  var rows = [], row = [], field = "", inQuotes = false, afterQuote = false, line = 1, rowLine = 1;
+  var rows = [], row = [], field = "", inQuotes = false, afterQuote = false, dirty = false, line = 1, rowLine = 1;
   var i = 0, n = text.length, fieldStart = true;
   function endField() { row.push(field); field = ""; fieldStart = true; afterQuote = false; }
-  function endRow() { endField(); rows.push({ line: rowLine, fields: row }); row = []; }
+  function endRow() { endField(); rows.push({ line: rowLine, fields: row }); row = []; dirty = false; }
   while (i < n) {
-    var ch = text[i];
+    var ch = text[i]; dirty = true;
     if (inQuotes) {
       if (ch === '"') {
         if (text[i + 1] === '"') { field += '"'; i += 2; continue; }
@@ -735,7 +735,7 @@ function parseCsvStrict(text) {
     field += ch; fieldStart = false; i++;
   }
   if (inQuotes) fail("CSV_UNCLOSED_QUOTE_LINE_" + rowLine);
-  if (field.length > 0 || row.length > 0) endRow();
+  if (dirty) endRow();
   if (rows.length === 0) fail("CSV_EMPTY");
   var header = rows[0].fields;
   if (header.length !== 3 || header[0] !== "label" || header[1] !== "tokens" || header[2] !== "score")
@@ -746,14 +746,15 @@ function parseCsvStrict(text) {
   var parsed = data.map(function (r) {
     if (r.fields.length !== 3) fail("CSV_FIELDS_LINE_" + r.line);
     var label = r.fields[0], tokRaw = r.fields[1], scoreRaw = r.fields[2];
-    if (label.trim() === "" || label.length > 100 || /[\u0000-\u001f]/.test(label))
+    if (label.trim() === "" || label.length > 100 || /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/.test(label))
       fail("CSV_LABEL_LINE_" + r.line);
     if (!/^(0|[1-9]\d*)$/.test(tokRaw)) fail("CSV_TOKENS_LINE_" + r.line);
     var tokens = Number(tokRaw);
     if (!isNum(tokens) || tokens > 1e9) fail("CSV_TOKENS_LINE_" + r.line);
     if (!/^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?$/.test(scoreRaw)) fail("CSV_SCORE_LINE_" + r.line);
     var score = Number(scoreRaw);
-    if (!isNum(score) || Math.abs(score) > 1e9) fail("CSV_SCORE_LINE_" + r.line);
+    if (!isNum(score) || Math.abs(score) > 1e9 ||
+        (score === 0 && /[1-9]/.test(scoreRaw.split(/[eE]/)[0]))) fail("CSV_SCORE_LINE_" + r.line);
     return { label: label, tokens: tokens, score: score, line: r.line };
   });
   return parsed;
@@ -789,7 +790,7 @@ function calcCsv(text) {
 /* formula-injection guard for CSV export cells */
 function csvCell(v) {
   var s = String(v);
-  if (/^\s*[=+\-@\t\r]/.test(s) && !/^-\d+(\.\d+)?([eE][+-]?\d+)?$/.test(s)) s = "'" + s;
+  if (/^\s*[=+\-@|%\t\r]/.test(s) && !/^-\d+(\.\d+)?([eE][+-]?\d+)?$/.test(s)) s = "'" + s;
   if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
   return s;
 }
